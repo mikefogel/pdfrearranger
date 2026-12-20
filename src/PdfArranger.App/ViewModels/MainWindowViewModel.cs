@@ -16,9 +16,14 @@ public sealed partial class MainWindowViewModel : ObservableObject
 {
     private readonly ILadedienst _ladedienst;
     private readonly IStatuszeile _statuszeile;
+    private readonly IDateiDialogDienst _dateiDialog;
+    private readonly ISpeicherDienst _speicherdienst;
 
-    public MainWindowViewModel(ILadedienst ladedienst, IStatuszeile statuszeile)
+    public MainWindowViewModel(ILadedienst ladedienst, IStatuszeile statuszeile, IDateiDialogDienst dateiDialog,
+        ISpeicherDienst speicherdienst)
     {
+        _speicherdienst = speicherdienst ?? throw new ArgumentNullException(nameof(speicherdienst));
+        _dateiDialog = dateiDialog ?? throw new ArgumentNullException(nameof(dateiDialog));
         _ladedienst = ladedienst ?? throw new ArgumentNullException(nameof(ladedienst));
         _statuszeile = statuszeile ?? throw new ArgumentNullException(nameof(statuszeile));
         Sammlung = new Sammlung();
@@ -34,6 +39,9 @@ public sealed partial class MainWindowViewModel : ObservableObject
     public string Titel => "PDF-Arranger";
 
     public Sammlung Sammlung { get; }
+
+    /// <summary>Kachelraster der Hauptansicht; wird vom CompositionRoot gesetzt (null, solange nicht zusammengesetzt).</summary>
+    public HauptansichtViewModel? Hauptansicht { get; set; }
 
     public Markierung Markierung { get; }
 
@@ -80,15 +88,25 @@ public sealed partial class MainWindowViewModel : ObservableObject
         }
     }
 
-    // Platzhalter: Dateidialog und Ablauf folgen in AP19 (Laden) und AP20 (Speichern).
     [RelayCommand]
-    private void PdfLaden()
+    private async Task PdfLadenAsync()
     {
+        var pfade = await _dateiDialog.PdfDateienWaehlenAsync();
+        if (pfade.Count > 0)
+            await LadePfadeAsync(pfade);
     }
 
     [RelayCommand(CanExecute = nameof(HatMarkierung))]
-    private void MarkierteBlaetterSpeichern()
+    private async Task MarkierteBlaetterSpeichernAsync()
     {
+        try
+        {
+            await _speicherdienst.SpeichernAsync(Sammlung);
+        }
+        finally
+        {
+            SammlungGeaendert();
+        }
     }
 
     [RelayCommand(CanExecute = nameof(HatBlaetter))]

@@ -26,12 +26,12 @@ Spec-Quellen: spec/index.md, laden.md, hauptansicht.md, sammelspalte.md, speiche
 
 ## Phase E – Oberfläche
 - [x] AP14 Hauptfenster-Layout und ViewModels: Hauptansicht links, Sammelspalte rechts, Menü Datei („PDF laden…“, „Markierte Blätter speichern…“, deaktiviert ohne Markierung), Statuszeile für Meldungen. Prüfung: Fenster zeigt Layout, Menüzustände korrekt. (60-120 Min) – nach AP1, AP11-Schnittstelle
-- [ ] AP15 Hauptansicht-View: Kachelraster mit Vorschau (asynchron, gecacht), Quelldatei, Seitennummer, Markierungsnummer, Drehungsdarstellung, Zoom. Prüfung: Laden einer Test-PDF zeigt Kacheln; Zoom und Drehung sichtbar. (90-150 Min) – nach AP14, AP7
+- [x] AP15 Hauptansicht-View: Kachelraster mit Vorschau (asynchron, gecacht), Quelldatei, Seitennummer, Markierungsnummer, Drehungsdarstellung, Zoom. Prüfung: Laden einer Test-PDF zeigt Kacheln; Zoom und Drehung sichtbar. (90-150 Min) – nach AP14, AP7
 - [ ] AP16 Markieren per UI: Klick, Shift+Klick, Strg+Klick, Alle markieren, Markierung aufheben, Entf löscht alle markierten, Rechtsklick „Entfernen“ nur das angeklickte; Shift+Klick ohne Anker wirkungslos. Prüfung: manuelle Checkliste gegen hauptansicht.md. (45-90 Min) – nach AP15, AP4, AP6
 - [ ] AP17 Sammelspalte-View: Vorschauliste, Markierungsnummer, Drehen-Schaltflächen und Kontextmenü, Löschen. Prüfung: Spalte spiegelt Hauptansicht, Drehung wirkt in beiden. (60-120 Min) – nach AP14, AP5, AP6
 - [ ] AP18 Drag & Drop in der Spalte: Umsortieren mit Einfügemarke, Zustandsänderung über AP5-Logik. Prüfung: Verschieben ändert Reihenfolge und Nummern; manuelle Prüfung. (60-120 Min) – nach AP17
-- [ ] AP19 Laden per UI: Dateidialog (Mehrfachauswahl) und Drop von Dateien ins Fenster, Meldungen (Nicht-PDF, Fehlerdatei, übersprungene Leerblätter), laufendes Nachladen. Prüfung: beide Wege laden, Nachladen hängt hinten an, Zustand bleibt. (60-120 Min) – nach AP14, AP11
-- [ ] AP20 Speichern per UI: Speichern-Dialog mit Kontrollkästchen (Standard an, gemerkt), Überschreib-Rückfrage, Fehlermeldung. Prüfung: Speichern mit Option an/aus verhält sich wie in speichern.md. (45-90 Min) – nach AP14, AP12, AP13
+- [x] AP19 Laden per UI: Dateidialog (Mehrfachauswahl) und Drop von Dateien ins Fenster, Meldungen (Nicht-PDF, Fehlerdatei, übersprungene Leerblätter), laufendes Nachladen. Prüfung: beide Wege laden, Nachladen hängt hinten an, Zustand bleibt. (60-120 Min) – nach AP14, AP11
+- [x] AP20 Speichern per UI: Speichern-Dialog mit Kontrollkästchen (Standard an, gemerkt), Überschreib-Rückfrage, Fehlermeldung. Prüfung: Speichern mit Option an/aus verhält sich wie in speichern.md. (45-90 Min) – nach AP14, AP12, AP13
 
 ## Phase F – Abschluss
 - [ ] AP21 Ende-zu-Ende-Abnahme: Durchlauf aller Spec-Abschnitte mit echten PDFs (inkl. Scans mit Rauschen, Formular-PDF, große Datei); Abweichungen als Pakete nachtragen; Spezifikation bei Verhaltensänderungen im selben Schritt anpassen. Prüfung: Checkliste je Spec-Satz abgehakt. (60-120 Min) – nach allen

@@ -1,0 +1,74 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PdfArranger.App.ViewModels"
+             xmlns:views="using:PdfArranger.App.Views"
+             x:Class="PdfArranger.App.Views.HauptansichtView"
+             x:DataType="vm:HauptansichtViewModel">
+  <UserControl.Styles>
+    <Style Selector="Border.kachel">
+      <Setter Property="BorderThickness" Value="2" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="Padding" Value="4" />
+      <Setter Property="Margin" Value="4" />
+    </Style>
+    <Style Selector="Border.kachel.markiert">
+      <Setter Property="BorderBrush" Value="DodgerBlue" />
+    </Style>
+    <Style Selector="Border.nummer">
+      <Setter Property="Background" Value="DodgerBlue" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="MinWidth" Value="24" />
+      <Setter Property="Height" Value="24" />
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+      <Setter Property="Margin" Value="4" />
+    </Style>
+  </UserControl.Styles>
+  <DockPanel>
+    <Border DockPanel.Dock="Bottom" Padding="8,4" BorderThickness="0,1,0,0" BorderBrush="Gray">
+      <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+        <TextBlock Text="Zoom" VerticalAlignment="Center" />
+        <Slider Width="180" Minimum="25" Maximum="300" TickFrequency="25"
+                IsSnapToTickEnabled="True" Value="{Binding ZoomWert}" />
+        <TextBlock Text="{Binding ZoomText}" Width="48" VerticalAlignment="Center" />
+      </StackPanel>
+    </Border>
+    <ScrollViewer x:Name="Scroller" HorizontalScrollBarVisibility="Disabled">
+      <ItemsControl ItemsSource="{Binding Kacheln}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <WrapPanel />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:KachelViewModel">
+            <Border Classes="kachel" Classes.markiert="{Binding IstMarkiert}" Background="Transparent">
+              <StackPanel Spacing="2">
+                <Panel Width="{Binding Breite}" Height="{Binding Hoehe}">
+                  <Border Background="White" BorderThickness="1" BorderBrush="LightGray">
+                    <LayoutTransformControl>
+                      <LayoutTransformControl.LayoutTransform>
+                        <RotateTransform Angle="{Binding DrehungGrad}" />
+                      </LayoutTransformControl.LayoutTransform>
+                      <Image Source="{Binding Vorschau, Converter={x:Static views:BilddatenZuBitmapConverter.Instanz}}"
+                             Stretch="Uniform" />
+                    </LayoutTransformControl>
+                  </Border>
+                  <TextBlock Text="…" IsVisible="{Binding Vorschau, Converter={x:Static ObjectConverters.IsNull}}"
+                             HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.5" />
+                  <Border Classes="nummer" IsVisible="{Binding IstMarkiert}">
+                    <TextBlock Text="{Binding MarkierungsNummer}" Foreground="White" FontWeight="Bold"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" Margin="6,0" />
+                  </Border>
+                </Panel>
+                <TextBlock Text="{Binding Beschriftung}" Width="{Binding Breite}"
+                           TextTrimming="CharacterEllipsis" FontSize="11" />
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

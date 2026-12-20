@@ -19,7 +19,20 @@ public static class CompositionRoot
         services.AddSingleton<IMeldungsDienst>(sp => sp.GetRequiredService<UiMeldungsDienst>());
         services.AddSingleton<IStatuszeile>(sp => sp.GetRequiredService<UiMeldungsDienst>());
         services.AddSingleton<ILadedienst, Ladedienst>();
+        services.AddSingleton<FensterProvider>();
+        services.AddSingleton<IFensterProvider>(sp => sp.GetRequiredService<FensterProvider>());
+        services.AddSingleton<IDateiDialogDienst, AvaloniaDateiDialogDienst>();
+        services.AddSingleton<ISpeicherDienst, Speicherdienst>();
         services.AddSingleton<MainWindowViewModel>();
+        services.AddSingleton<HauptansichtViewModel>(sp =>
+        {
+            var haupt = sp.GetRequiredService<MainWindowViewModel>();
+            var ansicht = new HauptansichtViewModel(
+                haupt.Sammlung, sp.GetRequiredService<IPdfLesedienst>(), sp.GetRequiredService<IEinstellungenDienst>());
+            haupt.ZustandGeaendert += (_, _) => ansicht.Aktualisieren();
+            haupt.Hauptansicht = ansicht;
+            return ansicht;
+        });
         return services.BuildServiceProvider(new ServiceProviderOptions
         {
             ValidateOnBuild = true,

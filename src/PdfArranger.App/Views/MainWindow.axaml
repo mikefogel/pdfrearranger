@@ -1,10 +1,12 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:PdfArranger.App.ViewModels"
+        xmlns:views="using:PdfArranger.App.Views"
         x:Class="PdfArranger.App.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Title="{Binding Titel}"
-        Width="1100" Height="700">
+        Width="1100" Height="700"
+        DragDrop.AllowDrop="True">
   <Window.Styles>
     <Style Selector="TextBlock.status-fehler">
       <Setter Property="Foreground" Value="Firebrick" />
@@ -31,9 +33,7 @@
     </Border>
     <Grid ColumnDefinitions="*,Auto,260">
       <!-- Platzhalter: Kachelraster der Hauptansicht (AP15) -->
-      <Border Grid.Column="0" x:Name="HauptansichtBereich" Padding="8">
-        <TextBlock Text="Hauptansicht" Opacity="0.5" />
-      </Border>
+      <views:HauptansichtView Grid.Column="0" x:Name="HauptansichtBereich" DataContext="{Binding Hauptansicht}" />
       <GridSplitter Grid.Column="1" Width="4" />
       <!-- Platzhalter: Sammelspalte (AP17) -->
       <Border Grid.Column="2" x:Name="SammelspalteBereich" Padding="8">

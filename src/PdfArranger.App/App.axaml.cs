@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Microsoft.Extensions.DependencyInjection;
+using PdfArranger.App.Dienste;
 using PdfArranger.App.ViewModels;
 using PdfArranger.App.Views;
 
@@ -19,10 +20,14 @@ public partial class App : Application
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            desktop.MainWindow = new MainWindow
+            var hauptansicht = _services.GetRequiredService<HauptansichtViewModel>();
+            _ = hauptansicht.InitialisierenAsync();
+            var fenster = new MainWindow
             {
                 DataContext = _services.GetRequiredService<MainWindowViewModel>()
             };
+            _services.GetRequiredService<FensterProvider>().Setzen(fenster);
+            desktop.MainWindow = fenster;
             desktop.Exit += (_, _) => _services.Dispose();
         }
 
