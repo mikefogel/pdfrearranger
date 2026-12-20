@@ -1,0 +1,45 @@
+# Fortschritt: PDF-Arranger Umsetzung (C# / Avalonia)
+
+Schichten (lose gekoppelt, Abhängigkeit nur nach unten): Modell (reine Datentypen) <- Dienste (Interfaces + Implementierungen, ohne UI-Bezug) <- ViewModels <- Views (Avalonia). Zusammenbau per Dependency Injection. Zeiten sind Schätzungen (Spannen), Stand vor Beginn.
+Spec-Quellen: spec/index.md, laden.md, hauptansicht.md, sammelspalte.md, speichern.md.
+
+## Phase A – Fundament
+- [ ] AP1 Solution-Gerüst: Projekte Core (Modell+Dienste), App (Avalonia, ViewModels/Views), Tests; DI-Container; leeres Hauptfenster mit Menü „Datei“. Prüfung: baut, startet, Tests laufen. (45-90 Min)
+- [ ] AP2 Modell: Blatt (Quelldatei, Seitennummer, Drehung, Id), Sammlung/Sitzungszustand (Reihenfolge, Markierungen) als reine Klassen ohne UI/PDF-Bezug. Prüfung: Unit-Tests für Konstruktion/Gleichheit. (30-60 Min) – nach AP1
+- [ ] AP3 Dienst-Schnittstellen: IPdfLesedienst (Seitenzahl, Rendern), IPdfSchreibdienst, IDateiDialogDienst, IMeldungsDienst, IEinstellungenDienst; Fakes für Tests. Prüfung: kompiliert, Fakes nutzbar. (30-60 Min) – nach AP2
+
+## Phase B – Zustandslogik (rein, ohne UI; parallel zu Phase C möglich)
+- [ ] AP4 Markierungslogik: Klick/erneuter Klick, laufende Nummern, Nachrücken, Alle markieren/aufheben, Shift-Bereich, Strg-Einzel. Prüfung: Unit-Tests je Regel aus hauptansicht.md. (60-120 Min) – nach AP2
+- [ ] AP5 Spaltenreihenfolge: Markieren schiebt Blatt hinter zuletzt markiertes, Aufheben zurück an Ladeposition unter Unmarkierte, manuelles Verschieben überschreibt, Nummern folgen Spaltenreihenfolge. Prüfung: Unit-Tests für alle drei Szenarien aus sammelspalte.md. (60-120 Min) – nach AP4
+- [ ] AP6 Drehen und Löschen im Zustand: 90° links/rechts (Modulo 360), Einzelblatt löschen (aus Hauptansicht und Spalte, Nummern rücken nach). Prüfung: Unit-Tests. (30-60 Min) – nach AP4, parallel zu AP5
+
+## Phase C – PDF-Dienste (parallel zu Phase B möglich)
+- [ ] AP7 PDF-Lesedienst: PDF öffnen, Seitenzahl, Seite als Bitmap rendern (Vorschau und Erkennung); Fehler für defekt/passwortgeschützt als eigene Ausnahme mit Dateiname. Auswahl der PDF-Bibliothek vorab festlegen (siehe Rückfragen). Prüfung: Testdateien (normal, defekt, passwortgeschützt) liefern erwartete Ergebnisse. (60-120 Min) – nach AP3
+- [ ] AP8 Leer-Erkennung (eigener Dienst IBlattPruefer): Strukturprüfung (kein Text/keine Vektoren) plus Prüfung des gerenderten Bildes mit Toleranz; Schwelle konfigurierbar, Standard eher niedrig (nie echten Inhalt entfernen). Prüfung: Testsammlung (weiß, Rauschen, Grauschleier, Scanrand, Text, dünne Linie, kleines Logo): alle echten Inhalte werden behalten, Rauschen/weiß gilt als leer. (90-150 Min) – nach AP7
+- [ ] AP9 Schwellenkalibrierung mit Beispielscans (spec „Offen“ in laden.md): Schwelle festlegen, Wert und Begründung in Kommentar/Testdaten dokumentieren. Prüfung: kein Blatt mit Inhalt der Beispielscans wird entfernt. Braucht Beispielscans vom Nutzer. (30-90 Min) – nach AP8
+- [ ] AP10 PDF-Schreibdienst: gewählte Blätter in gegebener Reihenfolge in neue Datei, Drehung als Seiten-Rotation, Formularfelder erhalten, Lesezeichen verwerfen, Metadaten-Regel (Titel, Autor, Betreff, Stichwörter, Ersteller: alle Quellen identisch = übernehmen, sonst leer; Datum/Produzent neu setzen), Drehung zur Quell-Rotation addieren; ZUERST Formularfeld-Test mit der PDFium-Bibliothek (Spike), Original unverändert, genau eine Ausgabedatei. Prüfung: Tests mit 2 Quellen (gleiche/verschiedene Metadaten, Formular, Drehung, Lesezeichen). (90-150 Min) – nach AP3
+
+## Phase D – Anwendungsdienste
+- [ ] AP11 Ladedienst: mehrere Dateien laden, Blätter hinten anhängen, bestehender Zustand bleibt, gleiche Datei mehrfach erlaubt, Leerblätter überspringen und zählen, Fehler je Datei melden und weitermachen, Nicht-PDF ignorieren mit Meldung. Ergebnis: Anzahl übersprungener Blätter („3 leere Blätter übersprungen“). Prüfung: Tests mit Fakes (gemischte Dateien, Fehlerfall). (60-120 Min) – nach AP5, AP8
+- [ ] AP12 Speicherdienst-Ablauf: Markierte in Spaltenreihenfolge, nicht möglich ohne Markierung, Überschreib-Rückfrage, Option „aus Gesamtauswahl entfernen“ nur nach Erfolg, bei Fehler Zustand unverändert. Prüfung: Tests mit Fake-Schreibdienst (Erfolg/Fehler/Option an/aus). (45-90 Min) – nach AP6, AP10
+- [ ] AP13 Einstellungen: Standard „entfernen“ = an beim ersten Start, letzte Wahl und Vorschaugröße persistieren. Prüfung: Test Erststart und Neustart. (20-45 Min) – nach AP3
+
+## Phase E – Oberfläche
+- [ ] AP14 Hauptfenster-Layout und ViewModels: Hauptansicht links, Sammelspalte rechts, Menü Datei („PDF laden…“, „Markierte Blätter speichern…“, deaktiviert ohne Markierung), Statuszeile für Meldungen. Prüfung: Fenster zeigt Layout, Menüzustände korrekt. (60-120 Min) – nach AP1, AP11-Schnittstelle
+- [ ] AP15 Hauptansicht-View: Kachelraster mit Vorschau (asynchron, gecacht), Quelldatei, Seitennummer, Markierungsnummer, Drehungsdarstellung, Zoom. Prüfung: Laden einer Test-PDF zeigt Kacheln; Zoom und Drehung sichtbar. (90-150 Min) – nach AP14, AP7
+- [ ] AP16 Markieren per UI: Klick, Shift+Klick, Strg+Klick, Alle markieren, Markierung aufheben, Entf löscht alle markierten, Rechtsklick „Entfernen“ nur das angeklickte; Shift+Klick ohne Anker wirkungslos. Prüfung: manuelle Checkliste gegen hauptansicht.md. (45-90 Min) – nach AP15, AP4, AP6
+- [ ] AP17 Sammelspalte-View: Vorschauliste, Markierungsnummer, Drehen-Schaltflächen und Kontextmenü, Löschen. Prüfung: Spalte spiegelt Hauptansicht, Drehung wirkt in beiden. (60-120 Min) – nach AP14, AP5, AP6
+- [ ] AP18 Drag & Drop in der Spalte: Umsortieren mit Einfügemarke, Zustandsänderung über AP5-Logik. Prüfung: Verschieben ändert Reihenfolge und Nummern; manuelle Prüfung. (60-120 Min) – nach AP17
+- [ ] AP19 Laden per UI: Dateidialog (Mehrfachauswahl) und Drop von Dateien ins Fenster, Meldungen (Nicht-PDF, Fehlerdatei, übersprungene Leerblätter), laufendes Nachladen. Prüfung: beide Wege laden, Nachladen hängt hinten an, Zustand bleibt. (60-120 Min) – nach AP14, AP11
+- [ ] AP20 Speichern per UI: Speichern-Dialog mit Kontrollkästchen (Standard an, gemerkt), Überschreib-Rückfrage, Fehlermeldung. Prüfung: Speichern mit Option an/aus verhält sich wie in speichern.md. (45-90 Min) – nach AP14, AP12, AP13
+
+## Phase F – Abschluss
+- [ ] AP21 Ende-zu-Ende-Abnahme: Durchlauf aller Spec-Abschnitte mit echten PDFs (inkl. Scans mit Rauschen, Formular-PDF, große Datei); Abweichungen als Pakete nachtragen; Spezifikation bei Verhaltensänderungen im selben Schritt anpassen. Prüfung: Checkliste je Spec-Satz abgehakt. (60-120 Min) – nach allen
+- [ ] AP22 Aufräumen: README-Kurzhinweis zum Bauen, progress.md löschen (erst nach Freigabe, wenn alles gebaut und getestet). (15-30 Min) – nach AP21
+
+## Zeit (Schätzung)
+Summe aller Pakete grob 17-35 Std. Kritische Kette: AP1-AP2-AP4-AP5-AP11-AP14-AP15-AP17-AP18-AP21 etwa 11-22 Std. Parallel möglich: Phase B (AP4-AP6) mit Phase C (AP7-AP10); AP13 jederzeit nach AP3; AP19/AP20 nach AP14 parallel.
+
+## Annahmen und Risiko
+- Annahmen: PDF-Bibliothek mit Rendering und Seitenimport vorhanden, Beispielscans werden geliefert, Avalonia-Drag&Drop reicht ohne Zusatzbibliothek.
+- Größtes Risiko: Formularfelder beim Seitenübernehmen erhalten (AP10) und die Rauschschwelle (AP8/AP9).

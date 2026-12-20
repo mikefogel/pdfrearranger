@@ -1,0 +1,30 @@
+# PDF-Arranger – Spezifikation
+
+## Ziel
+Ein Desktop-Werkzeug nach dem Vorbild von „PDF Arranger“: PDF-Dateien werden geladen, alle Seiten („Blätter“) erscheinen als Vorschau. Blätter werden markiert, in einer Sammelspalte angeordnet/gedreht und als neue PDF-Datei gespeichert.
+
+## Technik
+- Desktop-Anwendung, C# / Avalonia UI (laut Agent `software-developer`). (bestätigt)
+- PDF-Bibliothek: PDFium-basiert (z. B. PDFiumCore) zum Lesen, Rendern und Übernehmen von Seiten samt Formularfeldern. Ob Formularfelder dabei vollständig erhalten bleiben, wird früh mit einem Test (AP10) geprüft; bei Bedarf wird für das Schreiben eine andere Bibliothek mit passender Lizenz gewählt und hier vermerkt.
+- Aktueller Stand: nur Spezifikation, noch kein Code.
+
+## Konventionen
+- Sprache der Oberfläche und der Spezifikation: Deutsch.
+- Originaldateien werden nie verändert; gespeichert wird immer in eine neue Datei.
+- Jede Verhaltensänderung wird im selben Schritt in der Spezifikation nachgezogen.
+
+## Begriffe
+- **Blatt**: eine einzelne Seite aus einer geladenen PDF-Datei.
+- **Hauptansicht**: Bereich mit allen geladenen Blättern (Gesamtauswahl).
+- **Markierung**: Blatt ist für das Speichern ausgewählt und trägt eine Nummer (Position beim Speichern).
+- **Sammelspalte**: Spalte an der rechten Seite, die alle Blätter aufnimmt und deren Reihenfolge/Drehung bestimmt.
+- **Leeres Blatt**: Blatt ohne sichtbaren Inhalt (siehe [laden.md](laden.md)).
+
+## Themen
+- [laden.md](laden.md): Laden von PDF-Dateien per Menü und Drag & Drop, auch fortlaufend, inkl. Entfernen leerer Blätter.
+- [hauptansicht.md](hauptansicht.md): Darstellung der Blätter, Markieren (auch Bereich/Mehrfach) und Löschen.
+- [sammelspalte.md](sammelspalte.md): Rechte Spalte mit allen Blättern, maßgebliche Reihenfolge, Umsortieren per Drag & Drop und Drehen.
+- [speichern.md](speichern.md): Speichern der markierten Blätter in Spaltenreihenfolge, optional Entfernen aus der Gesamtauswahl.
+
+## Offene Fragen
+Siehe die jeweiligen Themen-Dateien (Abschnitt „Offen“).
