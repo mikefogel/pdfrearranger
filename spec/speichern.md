@@ -20,3 +20,9 @@
 - **Technische Felder** werden nicht übernommen, sondern für die neue Datei gesetzt: Erstellungs- und Änderungsdatum = Zeitpunkt des Speicherns, Produzent = Name dieses Programms.
 - **Lesezeichen** der Quelle werden verworfen.
 - Pro Speichervorgang entsteht genau eine Ausgabedatei.
+
+## Umsetzung des Ablaufs (Core)
+- `ISpeicherDienst`/`Speicherdienst` (Core): Ablauf nur gegen Schnittstellen; Ergebnis `SpeicherErgebnis` (`NichtMoeglich`, `Abgebrochen`, `Gespeichert`, `Fehlgeschlagen`).
+- Reihenfolge: Einstellung laden -> Dialog (Vorbelegung aus Einstellung) -> Abbruch = nichts passiert -> gewählte Option in den Einstellungen merken -> Überschreib-Rückfrage -> Schreiben -> bei Erfolg und aktiver Option Blätter aus der Sammlung entfernen.
+- Überschreib-Rückfrage: stellt der Speicherdienst (`IMeldungsDienst.UeberschreibenBestaetigenAsync`, nur bei vorhandener Zieldatei). Der Speichern-Dialog der UI darf daher **nicht** selbst nach dem Überschreiben fragen (z. B. Überschreib-Abfrage des Dateidialogs aus), sonst erschiene die Frage doppelt.
+- `PdfSchreibException`/`PdfLeseException`: Fehlermeldung über `IMeldungsDienst.FehlerMelden`, Sammlung und Markierungen unverändert.

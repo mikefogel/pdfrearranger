@@ -21,11 +21,11 @@ Spec-Quellen: spec/index.md, laden.md, hauptansicht.md, sammelspalte.md, speiche
 
 ## Phase D – Anwendungsdienste
 - [x] AP11 Ladedienst: mehrere Dateien laden, Blätter hinten anhängen, bestehender Zustand bleibt, gleiche Datei mehrfach erlaubt, Leerblätter überspringen und zählen, Fehler je Datei melden und weitermachen, Nicht-PDF ignorieren mit Meldung. Ergebnis: Anzahl übersprungener Blätter („3 leere Blätter übersprungen“). Prüfung: Tests mit Fakes (gemischte Dateien, Fehlerfall). (60-120 Min) – nach AP5, AP8
-- [ ] AP12 Speicherdienst-Ablauf: Markierte in Spaltenreihenfolge, nicht möglich ohne Markierung, Überschreib-Rückfrage, Option „aus Gesamtauswahl entfernen“ nur nach Erfolg, bei Fehler Zustand unverändert. Prüfung: Tests mit Fake-Schreibdienst (Erfolg/Fehler/Option an/aus). (45-90 Min) – nach AP6, AP10
+- [x] AP12 Speicherdienst-Ablauf: Markierte in Spaltenreihenfolge, nicht möglich ohne Markierung, Überschreib-Rückfrage, Option „aus Gesamtauswahl entfernen“ nur nach Erfolg, bei Fehler Zustand unverändert. Prüfung: Tests mit Fake-Schreibdienst (Erfolg/Fehler/Option an/aus). (45-90 Min) – nach AP6, AP10
 - [x] AP13 Einstellungen: Standard „entfernen“ = an beim ersten Start, letzte Wahl und Vorschaugröße persistieren. Prüfung: Test Erststart und Neustart. (20-45 Min) – nach AP3
 
 ## Phase E – Oberfläche
-- [ ] AP14 Hauptfenster-Layout und ViewModels: Hauptansicht links, Sammelspalte rechts, Menü Datei („PDF laden…“, „Markierte Blätter speichern…“, deaktiviert ohne Markierung), Statuszeile für Meldungen. Prüfung: Fenster zeigt Layout, Menüzustände korrekt. (60-120 Min) – nach AP1, AP11-Schnittstelle
+- [x] AP14 Hauptfenster-Layout und ViewModels: Hauptansicht links, Sammelspalte rechts, Menü Datei („PDF laden…“, „Markierte Blätter speichern…“, deaktiviert ohne Markierung), Statuszeile für Meldungen. Prüfung: Fenster zeigt Layout, Menüzustände korrekt. (60-120 Min) – nach AP1, AP11-Schnittstelle
 - [ ] AP15 Hauptansicht-View: Kachelraster mit Vorschau (asynchron, gecacht), Quelldatei, Seitennummer, Markierungsnummer, Drehungsdarstellung, Zoom. Prüfung: Laden einer Test-PDF zeigt Kacheln; Zoom und Drehung sichtbar. (90-150 Min) – nach AP14, AP7
 - [ ] AP16 Markieren per UI: Klick, Shift+Klick, Strg+Klick, Alle markieren, Markierung aufheben, Entf löscht alle markierten, Rechtsklick „Entfernen“ nur das angeklickte; Shift+Klick ohne Anker wirkungslos. Prüfung: manuelle Checkliste gegen hauptansicht.md. (45-90 Min) – nach AP15, AP4, AP6
 - [ ] AP17 Sammelspalte-View: Vorschauliste, Markierungsnummer, Drehen-Schaltflächen und Kontextmenü, Löschen. Prüfung: Spalte spiegelt Hauptansicht, Drehung wirkt in beiden. (60-120 Min) – nach AP14, AP5, AP6

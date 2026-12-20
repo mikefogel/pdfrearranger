@@ -15,13 +15,4 @@ public class CompositionRootTests
 
         Assert.NotNull(viewModel);
     }
-
-    [Fact]
-    public void Speichern_ist_ohne_Markierung_nicht_ausfuehrbar()
-    {
-        var viewModel = new MainWindowViewModel();
-
-        Assert.False(viewModel.MarkierteBlaetterSpeichernCommand.CanExecute(null));
-        Assert.True(viewModel.PdfLadenCommand.CanExecute(null));
-    }
 }

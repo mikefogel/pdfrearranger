@@ -5,13 +5,40 @@
         x:DataType="vm:MainWindowViewModel"
         Title="{Binding Titel}"
         Width="1100" Height="700">
+  <Window.Styles>
+    <Style Selector="TextBlock.status-fehler">
+      <Setter Property="Foreground" Value="Firebrick" />
+    </Style>
+  </Window.Styles>
   <DockPanel>
     <Menu DockPanel.Dock="Top">
       <MenuItem Header="_Datei">
         <MenuItem Header="PDF laden…" Command="{Binding PdfLadenCommand}" />
         <MenuItem Header="Markierte Blätter speichern…" Command="{Binding MarkierteBlaetterSpeichernCommand}" />
       </MenuItem>
+      <MenuItem Header="_Bearbeiten">
+        <MenuItem Header="Alle markieren" Command="{Binding AlleMarkierenCommand}" />
+        <MenuItem Header="Markierung aufheben" Command="{Binding MarkierungAufhebenCommand}" />
+        <Separator />
+        <MenuItem Header="Markierte nach links drehen" Command="{Binding MarkierteNachLinksDrehenCommand}" />
+        <MenuItem Header="Markierte nach rechts drehen" Command="{Binding MarkierteNachRechtsDrehenCommand}" />
+        <Separator />
+        <MenuItem Header="Markierte löschen" Command="{Binding MarkierteLoeschenCommand}" />
+      </MenuItem>
     </Menu>
-    <Grid />
+    <Border DockPanel.Dock="Bottom" Padding="8,4" BorderThickness="0,1,0,0" BorderBrush="Gray">
+      <TextBlock Text="{Binding StatusText}" Classes.status-fehler="{Binding StatusIstFehler}" />
+    </Border>
+    <Grid ColumnDefinitions="*,Auto,260">
+      <!-- Platzhalter: Kachelraster der Hauptansicht (AP15) -->
+      <Border Grid.Column="0" x:Name="HauptansichtBereich" Padding="8">
+        <TextBlock Text="Hauptansicht" Opacity="0.5" />
+      </Border>
+      <GridSplitter Grid.Column="1" Width="4" />
+      <!-- Platzhalter: Sammelspalte (AP17) -->
+      <Border Grid.Column="2" x:Name="SammelspalteBereich" Padding="8">
+        <TextBlock Text="Sammelspalte" Opacity="0.5" />
+      </Border>
+    </Grid>
   </DockPanel>
 </Window>
