@@ -47,3 +47,11 @@ Summe aller Pakete grob 17-35 Std. Kritische Kette: AP1-AP2-AP4-AP5-AP11-AP14-AP
 ## Annahmen und Risiko
 - Annahmen: PDF-Bibliothek mit Rendering und Seitenimport vorhanden, Beispielscans werden geliefert, Avalonia-Drag&Drop reicht ohne Zusatzbibliothek.
 - Größtes Risiko: Formularfelder beim Seitenübernehmen erhalten (AP10) und die Rauschschwelle (AP8/AP9).
+
+## Phase H – GUI-Überarbeitung (Designer-Review)
+- [x] AP25 GUI-Grundlagen: Styles/Theme.axaml (Hell/Dunkel, Farben, Abstände 4/8/16/24, Schriften 12/14/20, Radien), Mindest-/Startgröße, Menü-Kürzel und Zugriffstasten, Splitter 8 px, Statuszeile (Symbol+Text, Zähler rechts, Live-Region), Zoom-Leiste (+/− 44 dp, Tooltip), Kachel-Feinschliff (Abstände, Beschriftung 12, Tooltip, Fokus/Hover, Vorschau-Platzhalter und Fehlerdarstellung, Plakette oben links, HighQuality-Interpolation), Dialoge (Abbrechen links, OK/Überschreiben hervorgehoben, Fokus, Beschriftungen), Leerzustand und Drop-Feedback in der Hauptansicht. Prüfung: App startet, Hell/Dunkel sichtbar korrekt, Tests grün. (120-240 Min) – vor AP16/AP17
+- [x] AP26 DropPfade: file://-URIs mit Prozent-Kodierung (Linux/Wayland) verarbeiten, Test. (20-45 Min) – parallel zu AP25
+- [ ] AP27 Vorschauschärfe auf HiDPI: RenderScaling bei Zielbreite der Vorschau berücksichtigen. (30-60 Min) – nach AP25
+
+## Hinweis zu AP16/AP17
+AP16 und AP17 setzen die Vorgaben aus spec/hauptansicht.md („Bedienung und Rückmeldung“) und spec/sammelspalte.md („Aufbau und Bedienung“) um: Tastatur, Rückfrage ab 5 Blättern beim Löschen, Hinweis bei Shift+Klick ohne Anker, Hauptschaltfläche „Speichern…“, Sammelspalte 320 px.

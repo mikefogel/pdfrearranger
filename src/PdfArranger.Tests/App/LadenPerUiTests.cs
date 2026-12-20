@@ -83,4 +83,29 @@ public class LadenPerUiTests
 
         Assert.Equal(["a.pdf", "a.pdf", "x.txt"], pfade);
     }
+
+    [Fact]
+    public void Drop_dekodiert_Prozent_kodierte_file_URIs()
+    {
+        if (!OperatingSystem.IsWindows())
+        {
+            Assert.Equal(["/home/u/Mein Dokument.pdf"], DropPfade.Lokale(["file:///home/u/Mein%20Dokument.pdf"]));
+            Assert.Equal(["/home/u/Müller & Söhne #1.pdf"],
+                DropPfade.Lokale(["file:///home/u/M%C3%BCller%20%26%20S%C3%B6hne%20%231.pdf"]));
+        }
+        else
+        {
+            Assert.Equal(["C:\\Dir\\a b.pdf"], DropPfade.Lokale(["file:///C:/Dir/a%20b.pdf"]));
+            Assert.Equal(["C:\\Dir\\Müller.pdf"], DropPfade.Lokale(["file:///C:/Dir/M%C3%BCller.pdf"]));
+            Assert.Equal(["\\\\server\\share\\a b.pdf"], DropPfade.Lokale(["file://server/share/a%20b.pdf"]));
+        }
+    }
+
+    [Fact]
+    public void Drop_verwirft_Nicht_file_URIs_und_behaelt_normale_Pfade()
+    {
+        var pfade = DropPfade.Lokale(["https://x.de/a.pdf", "ftp://h/a.pdf", "C:\\Dir\\a b.pdf", "/home/u/a%20b.pdf"]);
+
+        Assert.Equal(["C:\\Dir\\a b.pdf", "/home/u/a%20b.pdf"], pfade);
+    }
 }

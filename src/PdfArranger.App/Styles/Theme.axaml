@@ -1,0 +1,102 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Zentrale Gestaltungsressourcen (Raster 4/8, Schriften 12/14/20, Radien 4/8). Keine feste Schriftfamilie. -->
+
+  <x:Double x:Key="SpaceXS">4</x:Double>
+  <x:Double x:Key="SpaceS">8</x:Double>
+  <x:Double x:Key="SpaceM">16</x:Double>
+  <x:Double x:Key="SpaceL">24</x:Double>
+
+  <Thickness x:Key="AbstandXS">4</Thickness>
+  <Thickness x:Key="AbstandS">8</Thickness>
+  <Thickness x:Key="AbstandM">16</Thickness>
+  <Thickness x:Key="AbstandL">24</Thickness>
+  <Thickness x:Key="AbstandStatuszeile">16,8</Thickness>
+  <Thickness x:Key="AbstandRasterRand">12</Thickness>
+  <Thickness x:Key="AbstandOben">0,8,0,0</Thickness>
+  <Thickness x:Key="AbstandLinks">8,0,0,0</Thickness>
+  <Thickness x:Key="AbstandPlakette">6,0</Thickness>
+  <Thickness x:Key="AbstandZaehler">16,0,0,0</Thickness>
+  <Thickness x:Key="RandOben">0,1,0,0</Thickness>
+  <Thickness x:Key="RandKachel">3</Thickness>
+  <Thickness x:Key="RandFokus">2</Thickness>
+  <Thickness x:Key="RandPlakette">2</Thickness>
+  <Thickness x:Key="RandPapier">1</Thickness>
+
+  <x:Double x:Key="FontKlein">12</x:Double>
+  <x:Double x:Key="FontNormal">14</x:Double>
+  <x:Double x:Key="FontTitel">20</x:Double>
+
+  <CornerRadius x:Key="RadiusS">4</CornerRadius>
+  <CornerRadius x:Key="RadiusM">8</CornerRadius>
+  <CornerRadius x:Key="RadiusPlakette">12</CornerRadius>
+
+  <x:Double x:Key="ZielgroesseTouch">44</x:Double>
+  <x:Double x:Key="PlaketteGroesse">24</x:Double>
+  <x:Double x:Key="TrennerBreite">8</x:Double>
+  <x:Double x:Key="ZoomProzentBreite">56</x:Double>
+  <x:Double x:Key="ZoomReglerBreite">180</x:Double>
+  <x:Double x:Key="IconGroesse">16</x:Double>
+  <x:Double x:Key="IconGroesseGross">24</x:Double>
+  <x:Double x:Key="DialogMinBreite">480</x:Double>
+  <x:Double x:Key="ButtonMinBreite">96</x:Double>
+  <x:Double x:Key="VorschauFortschrittBreite">64</x:Double>
+
+  <!-- Symbole (Material-ähnlich, 24x24) -->
+  <StreamGeometry x:Key="IconWarnung">F1 M12,2 A10,10 0 1 1 12,22 A10,10 0 1 1 12,2 Z M11,6 H13 V14 H11 Z M11,16 H13 V18 H11 Z</StreamGeometry>
+
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <Color x:Key="AkzentFarbe">#1F5FBF</Color>
+      <SolidColorBrush x:Key="AkzentBrush" Color="#1F5FBF" />
+      <SolidColorBrush x:Key="SliderTrackValueFill" Color="#1F5FBF" />
+      <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="#1A52A6" />
+      <SolidColorBrush x:Key="SliderThumbBackground" Color="#1F5FBF" />
+      <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="#1A52A6" />
+      <SolidColorBrush x:Key="AkzentHoverBrush" Color="#1A52A6" />
+      <SolidColorBrush x:Key="AkzentPressedBrush" Color="#154487" />
+      <SolidColorBrush x:Key="AkzentTextBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="FehlerBrush" Color="#B3261E" />
+      <SolidColorBrush x:Key="FehlerHoverBrush" Color="#9A201A" />
+      <SolidColorBrush x:Key="FehlerPressedBrush" Color="#7F1A15" />
+      <SolidColorBrush x:Key="FehlerTextBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="ErfolgBrush" Color="#1E7A3C" />
+      <SolidColorBrush x:Key="FlaecheBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="KachelFlaecheBrush" Color="#F3F4F6" />
+      <SolidColorBrush x:Key="TrennlinieBrush" Color="#D0D4DA" />
+      <SolidColorBrush x:Key="HoverBrush" Color="#141F5FBF" />
+      <SolidColorBrush x:Key="MarkiertBrush" Color="#261F5FBF" />
+      <SolidColorBrush x:Key="SekundaerTextBrush" Color="#5F6368" />
+      <SolidColorBrush x:Key="FokusRingBrush" Color="#1B1F24" />
+      <SolidColorBrush x:Key="PapierBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="PapierRandBrush" Color="#D0D4DA" />
+      <SolidColorBrush x:Key="PapierTextBrush" Color="#5F6368" />
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <Color x:Key="AkzentFarbe">#8AB4F8</Color>
+      <SolidColorBrush x:Key="AkzentBrush" Color="#8AB4F8" />
+      <SolidColorBrush x:Key="SliderTrackValueFill" Color="#8AB4F8" />
+      <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="#A6C8FA" />
+      <SolidColorBrush x:Key="SliderThumbBackground" Color="#8AB4F8" />
+      <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="#A6C8FA" />
+      <SolidColorBrush x:Key="AkzentHoverBrush" Color="#A6C8FA" />
+      <SolidColorBrush x:Key="AkzentPressedBrush" Color="#6C9DEB" />
+      <SolidColorBrush x:Key="AkzentTextBrush" Color="#0B1F3A" />
+      <SolidColorBrush x:Key="FehlerBrush" Color="#F2B8B5" />
+      <SolidColorBrush x:Key="FehlerHoverBrush" Color="#F6CBC9" />
+      <SolidColorBrush x:Key="FehlerPressedBrush" Color="#E8A09C" />
+      <SolidColorBrush x:Key="FehlerTextBrush" Color="#601410" />
+      <SolidColorBrush x:Key="ErfolgBrush" Color="#81C995" />
+      <SolidColorBrush x:Key="FlaecheBrush" Color="#202124" />
+      <SolidColorBrush x:Key="KachelFlaecheBrush" Color="#2A2D33" />
+      <SolidColorBrush x:Key="TrennlinieBrush" Color="#3C4048" />
+      <SolidColorBrush x:Key="HoverBrush" Color="#148AB4F8" />
+      <SolidColorBrush x:Key="MarkiertBrush" Color="#268AB4F8" />
+      <SolidColorBrush x:Key="SekundaerTextBrush" Color="#A8ADB5" />
+      <SolidColorBrush x:Key="FokusRingBrush" Color="#F1F3F4" />
+      <SolidColorBrush x:Key="PapierBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="PapierRandBrush" Color="#8A8F98" />
+      <SolidColorBrush x:Key="PapierTextBrush" Color="#5F6368" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

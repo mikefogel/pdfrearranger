@@ -31,7 +31,18 @@ public sealed partial class HauptansichtViewModel : ObservableObject
         _lesedienst = lesedienst ?? throw new ArgumentNullException(nameof(lesedienst));
         _einstellungen = einstellungen ?? throw new ArgumentNullException(nameof(einstellungen));
         Kacheln = new ObservableCollection<KachelViewModel>();
+        Kacheln.CollectionChanged += (_, _) => OnPropertyChanged(nameof(IstLeer));
     }
+
+    /// <summary>Keine Kacheln: Die Ansicht zeigt den Hinweis zum Laden.</summary>
+    public bool IstLeer => Kacheln.Count == 0;
+
+    /// <summary>Dateien werden gerade über das Fenster gezogen: Drop-Rahmen anzeigen.</summary>
+    [ObservableProperty]
+    private bool _istDropAktiv;
+
+    /// <summary>Ab 50 % Zoom ist die Kachelbeschriftung sichtbar.</summary>
+    public bool BeschriftungSichtbar => ZoomProzent >= 50;
 
     public ObservableCollection<KachelViewModel> Kacheln { get; }
 
@@ -119,6 +130,7 @@ public sealed partial class HauptansichtViewModel : ObservableObject
                 kachel.Aktualisieren(blatt, nummer);
                 Kacheln.Insert(i, kachel);
             }
+            kachel.Position = i + 1;
             GroesseSetzen(kachel);
             VorschauSicherstellen(kachel);
         }
@@ -130,6 +142,7 @@ public sealed partial class HauptansichtViewModel : ObservableObject
         OnPropertyChanged(nameof(ZoomProzent));
         OnPropertyChanged(nameof(ZoomWert));
         OnPropertyChanged(nameof(ZoomText));
+        OnPropertyChanged(nameof(BeschriftungSichtbar));
         OnPropertyChanged(nameof(KachelBreite));
         OnPropertyChanged(nameof(KachelHoehe));
     }
@@ -138,6 +151,7 @@ public sealed partial class HauptansichtViewModel : ObservableObject
     {
         kachel.Breite = KachelBreite;
         kachel.Hoehe = KachelHoehe;
+        kachel.BeschriftungSichtbar = BeschriftungSichtbar;
     }
 
     private static int Begrenzen(int prozent)

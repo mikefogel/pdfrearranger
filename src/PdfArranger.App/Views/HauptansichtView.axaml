@@ -5,70 +5,140 @@
              x:Class="PdfArranger.App.Views.HauptansichtView"
              x:DataType="vm:HauptansichtViewModel">
   <UserControl.Styles>
-    <Style Selector="Border.kachel">
-      <Setter Property="BorderThickness" Value="2" />
+    <!-- Äußerer Fokusring (immer 2 px reserviert, kein Layoutsprung). -->
+    <Style Selector="Border.fokus">
+      <Setter Property="Focusable" Value="True" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="{StaticResource RandFokus}" />
       <Setter Property="BorderBrush" Value="Transparent" />
-      <Setter Property="CornerRadius" Value="4" />
-      <Setter Property="Padding" Value="4" />
-      <Setter Property="Margin" Value="4" />
+      <Setter Property="CornerRadius" Value="{StaticResource RadiusM}" />
+      <Setter Property="Margin" Value="{StaticResource AbstandXS}" />
+    </Style>
+    <Style Selector="Border.fokus:focus-visible">
+      <Setter Property="BorderBrush" Value="{DynamicResource FokusRingBrush}" />
+    </Style>
+    <!-- Kachel: 3 px Rahmen immer reserviert; Markierung ändert nur die Farbe. -->
+    <Style Selector="Border.kachel">
+      <Setter Property="BorderThickness" Value="{StaticResource RandKachel}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="CornerRadius" Value="{StaticResource RadiusM}" />
+      <Setter Property="Padding" Value="{StaticResource AbstandS}" />
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Border.fokus:pointerover > Border.kachel">
+      <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
     </Style>
     <Style Selector="Border.kachel.markiert">
-      <Setter Property="BorderBrush" Value="DodgerBlue" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AkzentBrush}" />
+      <Setter Property="Background" Value="{DynamicResource MarkiertBrush}" />
     </Style>
     <Style Selector="Border.nummer">
-      <Setter Property="Background" Value="DodgerBlue" />
-      <Setter Property="CornerRadius" Value="12" />
-      <Setter Property="MinWidth" Value="24" />
-      <Setter Property="Height" Value="24" />
-      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="Background" Value="{DynamicResource AkzentBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource FlaecheBrush}" />
+      <Setter Property="BorderThickness" Value="{StaticResource RandPlakette}" />
+      <Setter Property="CornerRadius" Value="{StaticResource RadiusPlakette}" />
+      <Setter Property="MinWidth" Value="{StaticResource PlaketteGroesse}" />
+      <Setter Property="Height" Value="{StaticResource PlaketteGroesse}" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
       <Setter Property="VerticalAlignment" Value="Top" />
-      <Setter Property="Margin" Value="4" />
+      <Setter Property="Margin" Value="{StaticResource AbstandXS}" />
+    </Style>
+    <Style Selector="Border.papier">
+      <Setter Property="Background" Value="{DynamicResource PapierBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource PapierRandBrush}" />
+      <Setter Property="BorderThickness" Value="{StaticResource RandPapier}" />
     </Style>
   </UserControl.Styles>
   <DockPanel>
-    <Border DockPanel.Dock="Bottom" Padding="8,4" BorderThickness="0,1,0,0" BorderBrush="Gray">
-      <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
-        <TextBlock Text="Zoom" VerticalAlignment="Center" />
-        <Slider Width="180" Minimum="25" Maximum="300" TickFrequency="25"
-                IsSnapToTickEnabled="True" Value="{Binding ZoomWert}" />
-        <TextBlock Text="{Binding ZoomText}" Width="48" VerticalAlignment="Center" />
+    <Border DockPanel.Dock="Bottom" Padding="{StaticResource AbstandS}"
+            BorderThickness="{StaticResource RandOben}" BorderBrush="{DynamicResource TrennlinieBrush}">
+      <StackPanel Orientation="Horizontal" Spacing="{StaticResource SpaceS}" HorizontalAlignment="Right">
+        <TextBlock Text="Zoom" VerticalAlignment="Center" Foreground="{DynamicResource SekundaerTextBrush}" />
+        <Button Classes="zoom" Content="−" Command="{Binding ZoomVerkleinernCommand}"
+                AutomationProperties.Name="Vorschau verkleinern" ToolTip.Tip="Vorschau verkleinern" />
+        <Slider Width="{StaticResource ZoomReglerBreite}" VerticalAlignment="Center"
+                Minimum="25" Maximum="300" TickFrequency="25"
+                IsSnapToTickEnabled="True" Value="{Binding ZoomWert}"
+                AutomationProperties.Name="Vorschaugröße"
+                ToolTip.Tip="Vorschaugröße, Strg + Mausrad" />
+        <Button Classes="zoom" Content="+" Command="{Binding ZoomVergroessernCommand}"
+                AutomationProperties.Name="Vorschau vergrößern" ToolTip.Tip="Vorschau vergrößern" />
+        <TextBlock Text="{Binding ZoomText}" Width="{StaticResource ZoomProzentBreite}"
+                   TextAlignment="Right" VerticalAlignment="Center" />
       </StackPanel>
     </Border>
-    <ScrollViewer x:Name="Scroller" HorizontalScrollBarVisibility="Disabled">
-      <ItemsControl ItemsSource="{Binding Kacheln}">
-        <ItemsControl.ItemsPanel>
-          <ItemsPanelTemplate>
-            <WrapPanel />
-          </ItemsPanelTemplate>
-        </ItemsControl.ItemsPanel>
-        <ItemsControl.ItemTemplate>
-          <DataTemplate x:DataType="vm:KachelViewModel">
-            <Border Classes="kachel" Classes.markiert="{Binding IstMarkiert}" Background="Transparent">
-              <StackPanel Spacing="2">
-                <Panel Width="{Binding Breite}" Height="{Binding Hoehe}">
-                  <Border Background="White" BorderThickness="1" BorderBrush="LightGray">
-                    <LayoutTransformControl>
-                      <LayoutTransformControl.LayoutTransform>
-                        <RotateTransform Angle="{Binding DrehungGrad}" />
-                      </LayoutTransformControl.LayoutTransform>
-                      <Image Source="{Binding Vorschau, Converter={x:Static views:BilddatenZuBitmapConverter.Instanz}}"
-                             Stretch="Uniform" />
-                    </LayoutTransformControl>
-                  </Border>
-                  <TextBlock Text="…" IsVisible="{Binding Vorschau, Converter={x:Static ObjectConverters.IsNull}}"
-                             HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.5" />
-                  <Border Classes="nummer" IsVisible="{Binding IstMarkiert}">
-                    <TextBlock Text="{Binding MarkierungsNummer}" Foreground="White" FontWeight="Bold"
-                               HorizontalAlignment="Center" VerticalAlignment="Center" Margin="6,0" />
-                  </Border>
-                </Panel>
-                <TextBlock Text="{Binding Beschriftung}" Width="{Binding Breite}"
-                           TextTrimming="CharacterEllipsis" FontSize="11" />
-              </StackPanel>
-            </Border>
-          </DataTemplate>
-        </ItemsControl.ItemTemplate>
-      </ItemsControl>
-    </ScrollViewer>
+    <Panel>
+      <ScrollViewer x:Name="Scroller" HorizontalScrollBarVisibility="Disabled">
+        <ItemsControl ItemsSource="{Binding Kacheln}" Margin="{StaticResource AbstandRasterRand}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <WrapPanel />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:KachelViewModel">
+              <Border Classes="fokus" ToolTip.Tip="{Binding Dateiname}"
+                      AutomationProperties.Name="{Binding AutomationName}">
+                <Border Classes="kachel" Classes.markiert="{Binding IstMarkiert}">
+                  <StackPanel Spacing="{StaticResource SpaceXS}">
+                    <Panel Width="{Binding Breite}" Height="{Binding Hoehe}">
+                      <Border Classes="papier">
+                        <LayoutTransformControl>
+                          <LayoutTransformControl.LayoutTransform>
+                            <RotateTransform Angle="{Binding DrehungGrad}" />
+                          </LayoutTransformControl.LayoutTransform>
+                          <Image Source="{Binding Vorschau, Converter={x:Static views:BilddatenZuBitmapConverter.Instanz}}"
+                                 Stretch="Uniform" RenderOptions.BitmapInterpolationMode="HighQuality" />
+                        </LayoutTransformControl>
+                      </Border>
+                      <ProgressBar IsIndeterminate="True" IsVisible="{Binding VorschauLaedt}"
+                                   Width="{StaticResource VorschauFortschrittBreite}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   AutomationProperties.Name="Vorschau wird geladen" />
+                      <StackPanel IsVisible="{Binding VorschauFehlgeschlagen}" Spacing="{StaticResource SpaceXS}"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <PathIcon Data="{StaticResource IconWarnung}" Width="{StaticResource IconGroesseGross}"
+                                  Height="{StaticResource IconGroesseGross}"
+                                  Foreground="{DynamicResource PapierTextBrush}" />
+                        <TextBlock Text="Vorschau nicht verfügbar" TextAlignment="Center" TextWrapping="Wrap"
+                                   FontSize="{StaticResource FontKlein}"
+                                   Foreground="{DynamicResource PapierTextBrush}" />
+                      </StackPanel>
+                      <Border Classes="nummer" IsVisible="{Binding IstMarkiert}">
+                        <TextBlock Text="{Binding MarkierungsNummer}" Foreground="{DynamicResource AkzentTextBrush}"
+                                   FontSize="{StaticResource FontKlein}" FontWeight="SemiBold"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   Margin="{StaticResource AbstandPlakette}" />
+                      </Border>
+                    </Panel>
+                    <TextBlock Text="{Binding Beschriftung}" Width="{Binding Breite}"
+                               IsVisible="{Binding BeschriftungSichtbar}"
+                               TextTrimming="CharacterEllipsis"
+                               FontSize="{StaticResource FontKlein}"
+                               Foreground="{DynamicResource SekundaerTextBrush}" />
+                  </StackPanel>
+                </Border>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+      <!-- Leerzustand -->
+      <TextBlock IsVisible="{Binding IstLeer}" IsHitTestVisible="False"
+                 Text="Noch keine Blätter. PDF laden (Strg+O) oder hierher ziehen."
+                 TextWrapping="Wrap" TextAlignment="Center" MaxWidth="360"
+                 HorizontalAlignment="Center" VerticalAlignment="Center"
+                 FontSize="{StaticResource FontTitel}"
+                 Foreground="{DynamicResource SekundaerTextBrush}" />
+      <!-- Drop-Feedback -->
+      <Panel IsVisible="{Binding IstDropAktiv}" IsHitTestVisible="False">
+        <Rectangle Margin="{StaticResource AbstandS}" RadiusX="8" RadiusY="8"
+                   StrokeThickness="2" StrokeDashArray="4,4"
+                   Stroke="{DynamicResource AkzentBrush}" Fill="{DynamicResource MarkiertBrush}" />
+        <TextBlock Text="PDF-Dateien hier ablegen" HorizontalAlignment="Center" VerticalAlignment="Center"
+                   FontSize="{StaticResource FontTitel}" FontWeight="SemiBold"
+                   Foreground="{DynamicResource AkzentBrush}" />
+      </Panel>
+    </Panel>
   </DockPanel>
 </UserControl>

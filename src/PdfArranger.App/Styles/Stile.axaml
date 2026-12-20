@@ -1,0 +1,70 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Gemeinsame Stile: Hauptaktion (accent), gefährliche Aktion (gefaehrlich), Spaltentrenner. -->
+
+  <Style Selector="Button">
+    <Setter Property="MinHeight" Value="32" />
+  </Style>
+
+  <Style Selector="Button.accent /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AkzentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource AkzentTextBrush}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="Button.accent:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AkzentHoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource AkzentTextBrush}" />
+  </Style>
+  <Style Selector="Button.accent:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AkzentPressedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource AkzentTextBrush}" />
+  </Style>
+  <Style Selector="Button.accent:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Opacity" Value="0.5" />
+  </Style>
+
+  <Style Selector="Button.gefaehrlich /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource FehlerBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource FehlerTextBrush}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="Button.gefaehrlich:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource FehlerHoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource FehlerTextBrush}" />
+  </Style>
+  <Style Selector="Button.gefaehrlich:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource FehlerPressedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource FehlerTextBrush}" />
+  </Style>
+
+  <Style Selector="Button.zoom">
+    <Setter Property="MinWidth" Value="{StaticResource ZielgroesseTouch}" />
+    <Setter Property="MinHeight" Value="{StaticResource ZielgroesseTouch}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="FontSize" Value="{StaticResource FontTitel}" />
+  </Style>
+
+  <!-- 8 px breiter Trenner mit 1-px-Mittellinie; Hover in Akzent. -->
+  <Style Selector="GridSplitter.trenner">
+    <Setter Property="Width" Value="{StaticResource TrennerBreite}" />
+    <Setter Property="Cursor" Value="SizeWestEast" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="Transparent">
+          <Rectangle x:Name="Linie" Width="1" HorizontalAlignment="Center"
+                     Fill="{DynamicResource TrennlinieBrush}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="GridSplitter.trenner:pointerover /template/ Rectangle#Linie">
+    <Setter Property="Fill" Value="{DynamicResource AkzentBrush}" />
+    <Setter Property="Width" Value="3" />
+  </Style>
+  <Style Selector="GridSplitter.trenner:focus-visible /template/ Rectangle#Linie">
+    <Setter Property="Fill" Value="{DynamicResource AkzentBrush}" />
+    <Setter Property="Width" Value="3" />
+  </Style>
+</Styles>

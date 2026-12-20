@@ -26,3 +26,7 @@
 - Reihenfolge: Einstellung laden -> Dialog (Vorbelegung aus Einstellung) -> Abbruch = nichts passiert -> gewählte Option in den Einstellungen merken -> Überschreib-Rückfrage -> Schreiben -> bei Erfolg und aktiver Option Blätter aus der Sammlung entfernen.
 - Überschreib-Rückfrage: stellt der Speicherdienst (`IMeldungsDienst.UeberschreibenBestaetigenAsync`, nur bei vorhandener Zieldatei). Der Speichern-Dialog der UI darf daher **nicht** selbst nach dem Überschreiben fragen (z. B. Überschreib-Abfrage des Dateidialogs aus), sonst erschiene die Frage doppelt.
 - `PdfSchreibException`/`PdfLeseException`: Fehlermeldung über `IMeldungsDienst.FehlerMelden`, Sammlung und Markierungen unverändert.
+
+## Oberfläche
+- Neben dem Menü gibt es die Hauptschaltfläche „Speichern…“ unten in der Sammelspalte (siehe [sammelspalte.md](sammelspalte.md)).
+- Überschreib-Rückfrage: Schaltflächen „Abbrechen“ (links, Standard) und „Überschreiben“ (hervorgehoben als gefährliche Aktion); der Dateiname steht hervorgehoben im Text.

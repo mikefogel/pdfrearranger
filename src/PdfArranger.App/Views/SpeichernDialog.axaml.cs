@@ -20,6 +20,7 @@ public partial class SpeichernDialog : Window
         EntfernenKasten.IsChecked = entfernenVorbelegt;
         ZielPfad.TextChanged += (_, _) => OkButton.IsEnabled = !string.IsNullOrWhiteSpace(ZielPfad.Text);
         DurchsuchenButton.Click += async (_, _) => await DurchsuchenAsync();
+        Opened += (_, _) => ZielPfad.Focus();
         OkButton.Click += (_, _) => Bestaetigen();
         AbbrechenButton.Click += (_, _) => Close(null);
     }

@@ -5,11 +5,13 @@
         Width="460" SizeToContent="Height"
         CanResize="False"
         WindowStartupLocation="CenterOwner">
-  <StackPanel Margin="16" Spacing="16">
+  <StackPanel Margin="{StaticResource AbstandL}" Spacing="{StaticResource SpaceL}">
     <TextBlock x:Name="Frage" TextWrapping="Wrap" />
-    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-      <Button x:Name="JaButton" Content="Ja" MinWidth="80" />
-      <Button x:Name="NeinButton" Content="Nein" IsDefault="True" IsCancel="True" MinWidth="80" />
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="{StaticResource SpaceM}">
+      <Button x:Name="AbbrechenButton" Content="Abbrechen" IsDefault="True" IsCancel="True"
+              MinWidth="{StaticResource ButtonMinBreite}" HorizontalContentAlignment="Center" />
+      <Button x:Name="UeberschreibenButton" Classes="gefaehrlich" Content="Überschreiben"
+              MinWidth="{StaticResource ButtonMinBreite}" HorizontalContentAlignment="Center" />
     </StackPanel>
   </StackPanel>
 </Window>

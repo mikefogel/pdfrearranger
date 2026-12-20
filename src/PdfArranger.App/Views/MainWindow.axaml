@@ -5,39 +5,75 @@
         x:Class="PdfArranger.App.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Title="{Binding Titel}"
-        Width="1100" Height="700"
+        Width="1132" Height="700" MinWidth="720" MinHeight="480"
+        Background="{DynamicResource FlaecheBrush}"
         DragDrop.AllowDrop="True">
   <Window.Styles>
     <Style Selector="TextBlock.status-fehler">
-      <Setter Property="Foreground" Value="Firebrick" />
+      <Setter Property="Foreground" Value="{DynamicResource FehlerBrush}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
   </Window.Styles>
+  <Window.KeyBindings>
+    <KeyBinding Gesture="Ctrl+O" Command="{Binding PdfLadenCommand}" />
+    <KeyBinding Gesture="Ctrl+S" Command="{Binding MarkierteBlaetterSpeichernCommand}" />
+    <KeyBinding Gesture="Ctrl+A" Command="{Binding AlleMarkierenCommand}" />
+    <KeyBinding Gesture="Ctrl+Shift+A" Command="{Binding MarkierungAufhebenCommand}" />
+    <KeyBinding Gesture="Ctrl+L" Command="{Binding MarkierteNachLinksDrehenCommand}" />
+    <KeyBinding Gesture="Ctrl+R" Command="{Binding MarkierteNachRechtsDrehenCommand}" />
+    <KeyBinding Gesture="Delete" Command="{Binding MarkierteLoeschenCommand}" />
+  </Window.KeyBindings>
   <DockPanel>
     <Menu DockPanel.Dock="Top">
       <MenuItem Header="_Datei">
-        <MenuItem Header="PDF laden…" Command="{Binding PdfLadenCommand}" />
-        <MenuItem Header="Markierte Blätter speichern…" Command="{Binding MarkierteBlaetterSpeichernCommand}" />
+        <MenuItem Header="PDF _laden…" InputGesture="Ctrl+O" Command="{Binding PdfLadenCommand}" />
+        <MenuItem Header="Markierte Blätter _speichern…" InputGesture="Ctrl+S"
+                  Command="{Binding MarkierteBlaetterSpeichernCommand}" />
       </MenuItem>
       <MenuItem Header="_Bearbeiten">
-        <MenuItem Header="Alle markieren" Command="{Binding AlleMarkierenCommand}" />
-        <MenuItem Header="Markierung aufheben" Command="{Binding MarkierungAufhebenCommand}" />
+        <MenuItem Header="_Alle markieren" InputGesture="Ctrl+A" Command="{Binding AlleMarkierenCommand}" />
+        <MenuItem Header="Markierung a_ufheben" InputGesture="Ctrl+Shift+A"
+                  Command="{Binding MarkierungAufhebenCommand}" />
         <Separator />
-        <MenuItem Header="Markierte nach links drehen" Command="{Binding MarkierteNachLinksDrehenCommand}" />
-        <MenuItem Header="Markierte nach rechts drehen" Command="{Binding MarkierteNachRechtsDrehenCommand}" />
+        <MenuItem Header="Markierte nach _links drehen" InputGesture="Ctrl+L"
+                  Command="{Binding MarkierteNachLinksDrehenCommand}" />
+        <MenuItem Header="Markierte nach _rechts drehen" InputGesture="Ctrl+R"
+                  Command="{Binding MarkierteNachRechtsDrehenCommand}" />
         <Separator />
-        <MenuItem Header="Markierte löschen" Command="{Binding MarkierteLoeschenCommand}" />
+        <MenuItem Header="Markierte l_öschen" InputGesture="Delete"
+                  Command="{Binding MarkierteLoeschenCommand}" />
       </MenuItem>
     </Menu>
-    <Border DockPanel.Dock="Bottom" Padding="8,4" BorderThickness="0,1,0,0" BorderBrush="Gray">
-      <TextBlock Text="{Binding StatusText}" Classes.status-fehler="{Binding StatusIstFehler}" />
+    <!-- Statuszeile -->
+    <Border DockPanel.Dock="Bottom" Padding="{StaticResource AbstandStatuszeile}"
+            BorderThickness="{StaticResource RandOben}" BorderBrush="{DynamicResource TrennlinieBrush}">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="{StaticResource SpaceS}"
+                    AutomationProperties.LiveSetting="Polite">
+          <PathIcon Data="{StaticResource IconWarnung}" IsVisible="{Binding StatusIstFehler}"
+                    Width="{StaticResource IconGroesse}" Height="{StaticResource IconGroesse}"
+                    VerticalAlignment="Center" Foreground="{DynamicResource FehlerBrush}" />
+          <TextBlock Text="{Binding StatusText}" Classes.status-fehler="{Binding StatusIstFehler}"
+                     TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding StatusText}"
+                     AutomationProperties.LiveSetting="Polite" />
+        </StackPanel>
+        <TextBlock Grid.Column="1" Text="{Binding ZaehlerText}" Margin="{StaticResource AbstandZaehler}"
+                   Foreground="{DynamicResource SekundaerTextBrush}" />
+      </Grid>
     </Border>
-    <Grid ColumnDefinitions="*,Auto,260">
-      <!-- Platzhalter: Kachelraster der Hauptansicht (AP15) -->
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" MinWidth="360" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="320" MinWidth="240" />
+      </Grid.ColumnDefinitions>
       <views:HauptansichtView Grid.Column="0" x:Name="HauptansichtBereich" DataContext="{Binding Hauptansicht}" />
-      <GridSplitter Grid.Column="1" Width="4" />
+      <GridSplitter Grid.Column="1" Classes="trenner" ResizeDirection="Columns"
+                    AutomationProperties.Name="Trenner zwischen Hauptansicht und Sammelspalte" />
       <!-- Platzhalter: Sammelspalte (AP17) -->
-      <Border Grid.Column="2" x:Name="SammelspalteBereich" Padding="8">
-        <TextBlock Text="Sammelspalte" Opacity="0.5" />
+      <Border Grid.Column="2" x:Name="SammelspalteBereich" Padding="{StaticResource AbstandM}"
+              Background="{DynamicResource KachelFlaecheBrush}">
+        <TextBlock Text="Sammelspalte" Foreground="{DynamicResource SekundaerTextBrush}" />
       </Border>
     </Grid>
   </DockPanel>

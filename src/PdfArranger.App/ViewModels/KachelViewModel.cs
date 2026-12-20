@@ -34,7 +34,22 @@ public sealed partial class KachelViewModel : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IstMarkiert))]
+    [NotifyPropertyChangedFor(nameof(AutomationName))]
     private int? _markierungsNummer;
+
+    /// <summary>Position in der Hauptansicht (1-basiert), für den Screenreader-Namen.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(AutomationName))]
+    private int _position;
+
+    /// <summary>Beschriftung unter der Kachel sichtbar (bei kleinem Zoom ausgeblendet).</summary>
+    [ObservableProperty]
+    private bool _beschriftungSichtbar = true;
+
+    /// <summary>Screenreader-Name, z. B. „Blatt 3, Datei.pdf Seite 2, markiert als Nummer 1“.</summary>
+    public string AutomationName =>
+        $"Blatt {Position}, {Dateiname} Seite {Seitennummer}, "
+        + (MarkierungsNummer is { } n ? $"markiert als Nummer {n}" : "nicht markiert");
 
     public bool IstMarkiert => MarkierungsNummer is not null;
 
@@ -46,10 +61,15 @@ public sealed partial class KachelViewModel : ObservableObject
 
     /// <summary>Gerenderte Vorschau; null, solange sie noch lädt.</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(VorschauLaedt))]
     private Bilddaten? _vorschau;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(VorschauLaedt))]
     private bool _vorschauFehlgeschlagen;
+
+    /// <summary>Vorschau fehlt noch und ist nicht fehlgeschlagen: Platzhalter anzeigen.</summary>
+    public bool VorschauLaedt => Vorschau is null && !VorschauFehlgeschlagen;
 
     /// <summary>Aufgabe des laufenden oder zuletzt beendeten Vorschau-Ladens (für Tests und Warten).</summary>
     public Task VorschauAufgabe { get; private set; } = Task.CompletedTask;

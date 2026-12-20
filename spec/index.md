@@ -30,3 +30,11 @@ Ein Desktop-Werkzeug nach dem Vorbild von „PDF Arranger“: PDF-Dateien werden
 
 ## Offene Fragen
 Siehe die jeweiligen Themen-Dateien (Abschnitt „Offen“).
+
+## Oberfläche (allgemein)
+- Hell- und Dunkelmodus: Farben, Abstände und Schriftgrößen kommen aus zentralen Ressourcen, nicht fest im XAML.
+- Markierungen und Zustände werden nie nur über Farbe gezeigt (zusätzlich Rahmenstärke, Symbol, Text).
+- Tastaturbedienung und Screenreader-Namen für alle Bedienelemente.
+- Mindestfenstergröße 720 × 480; Startgröße 1132 × 700.
+- Dialoge: „Abbrechen“ steht links von der bestätigenden Schaltfläche; die bestätigende Schaltfläche ist als Hauptaktion hervorgehoben.
+- Touch wird vorbereitet: Zielgrößen für Schaltflächen mindestens 44 dp, Zoom zusätzlich über Plus-/Minus-Schaltflächen.

@@ -52,3 +52,4 @@ Beispiel für die Liste in der `index.md`:
 - Soll etwas **implementiert** werden, nutze den Agenten `software-developer`.
 - Der Plan des `planer` bildet die Arbeitspakete in `progress.md`; der `software-developer` arbeitet sie ab.
 - Die tests des `tester` müssen erfolgreich sein. Er erstellt diese nach dem planer und erweitert diese nach dem developer
+Fenster Bedienelemente deren Platzierung und die GUI werden durch de agenten `designer` erstellt

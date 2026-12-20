@@ -55,6 +55,10 @@ public sealed partial class MainWindowViewModel : ObservableObject
 
     public int AnzahlMarkiert => Sammlung.AnzahlMarkiert;
 
+    /// <summary>Zähler der Statuszeile, z. B. „12 Blätter · 3 markiert“.</summary>
+    public string ZaehlerText =>
+        $"{AnzahlBlaetter} {(AnzahlBlaetter == 1 ? "Blatt" : "Blätter")} · {AnzahlMarkiert} markiert";
+
     public bool HatMarkierung => Sammlung.AnzahlMarkiert > 0;
 
     /// <summary>Wird nach jeder Änderung der Sammlung ausgelöst (Beobachtungs-Ereignis für Views).</summary>
@@ -65,6 +69,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
     {
         OnPropertyChanged(nameof(AnzahlBlaetter));
         OnPropertyChanged(nameof(AnzahlMarkiert));
+        OnPropertyChanged(nameof(ZaehlerText));
         OnPropertyChanged(nameof(HatMarkierung));
         AlleMarkierenCommand.NotifyCanExecuteChanged();
         MarkierungAufhebenCommand.NotifyCanExecuteChanged();

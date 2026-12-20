@@ -19,3 +19,13 @@
 - **Entf-Taste:** löscht **alle markierten** Blätter.
 - **Rechtsklick → „Entfernen“:** löscht **nur das angeklickte** Blatt, unabhängig von der Markierung.
 - Gelöschte Blätter verschwinden aus Hauptansicht und Sammelspalte, ohne zu speichern. Die Nummern der übrigen Markierungen rücken nach.
+
+## Bedienung und Rückmeldung
+- Tastatur: Pfeiltasten bewegen den Fokus im Raster, Leertaste/Enter markiert, Shift+Pfeil erweitert den Bereich, Strg+A markiert alle, Entf löscht die markierten Blätter.
+- Eine markierte Kachel ist erkennbar an Nummernplakette (oben links), dickerem Rahmen und leichtem Hintergrundton; Hover und Fokus sind sichtbar.
+- Jede Kachel hat einen Tooltip mit vollem Dateinamen und einen Screenreader-Namen (z. B. „Blatt 3, Datei.pdf Seite 2, markiert als Nummer 1“).
+- Shift+Klick ohne Anker bleibt ohne Wirkung auf die Markierung, zeigt aber in der Statuszeile den Hinweis „Zuerst ein Blatt markieren“.
+- Entf löscht bei **5 oder mehr** markierten Blättern erst nach Rückfrage (kein Rückgängig vorhanden); Rechtsklick → „Entfernen“ löscht ohne Rückfrage und meldet „Blatt entfernt“ in der Statuszeile.
+- Bei Zoom unter 50 % wird die Kachelbeschriftung ausgeblendet (Tooltip bleibt).
+- Ohne Blätter zeigt die Hauptansicht einen Hinweis („Noch keine Blätter. PDF laden (Strg+O) oder hierher ziehen.“). Beim Ziehen von Dateien über das Fenster erscheint ein gestrichelter Rahmen „PDF-Dateien hier ablegen“.
+- Statuszeile: Fehler mit Symbol und Text, rechts „N Blätter · M markiert“.
