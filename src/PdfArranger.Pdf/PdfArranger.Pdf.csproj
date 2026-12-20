@@ -5,6 +5,7 @@
   <ItemGroup>
     <!-- PDFium-Wrapper, Apache-2.0; liefert native Binärdateien für win-x64 und linux-x64 mit. -->
     <PackageReference Include="PDFiumCore" Version="4688.0.0" />
+    <PackageReference Include="PDFsharp" Version="6.2.4" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\PdfArranger.Core\PdfArranger.Core.csproj" />

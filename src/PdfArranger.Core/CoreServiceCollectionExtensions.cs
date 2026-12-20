@@ -8,6 +8,8 @@ public static class CoreServiceCollectionExtensions
     public static IServiceCollection AddPdfArrangerCore(this IServiceCollection services)
     {
         ArgumentNullException.ThrowIfNull(services);
+        services.AddSingleton<PdfArranger.Core.Dienste.IEinstellungenOrt, PdfArranger.Core.Dienste.BenutzerordnerEinstellungenOrt>();
+        services.AddSingleton<PdfArranger.Core.Dienste.IEinstellungenDienst, PdfArranger.Core.Dienste.JsonEinstellungenDienst>();
         return services;
     }
 }
