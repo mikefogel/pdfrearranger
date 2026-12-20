@@ -6,7 +6,7 @@ Spec-Quellen: spec/index.md, laden.md, hauptansicht.md, sammelspalte.md, speiche
 ## Phase A – Fundament
 - [x] AP1 Solution-Gerüst: Projekte Core (Modell+Dienste), App (Avalonia, ViewModels/Views), Tests; DI-Container; leeres Hauptfenster mit Menü „Datei“. Prüfung: baut, startet, Tests laufen. (45-90 Min)
 - [x] AP2 Modell: Blatt (Quelldatei, Seitennummer, Drehung, Id), Sammlung/Sitzungszustand (Reihenfolge, Markierungen) als reine Klassen ohne UI/PDF-Bezug. Prüfung: Unit-Tests für Konstruktion/Gleichheit. (30-60 Min) – nach AP1
-- [ ] AP3 Dienst-Schnittstellen: IPdfLesedienst (Seitenzahl, Rendern), IPdfSchreibdienst, IDateiDialogDienst, IMeldungsDienst, IEinstellungenDienst; Fakes für Tests. Prüfung: kompiliert, Fakes nutzbar. (30-60 Min) – nach AP2
+- [x] AP3 Dienst-Schnittstellen: IPdfLesedienst (Seitenzahl, Rendern), IPdfSchreibdienst, IDateiDialogDienst, IMeldungsDienst, IEinstellungenDienst; Fakes für Tests. Prüfung: kompiliert, Fakes nutzbar. (30-60 Min) – nach AP2
 
 ## Phase B – Zustandslogik (rein, ohne UI; parallel zu Phase C möglich)
 - [ ] AP4 Markierungslogik: Klick/erneuter Klick, laufende Nummern, Nachrücken, Alle markieren/aufheben, Shift-Bereich, Strg-Einzel. Prüfung: Unit-Tests je Regel aus hauptansicht.md. (60-120 Min) – nach AP2
