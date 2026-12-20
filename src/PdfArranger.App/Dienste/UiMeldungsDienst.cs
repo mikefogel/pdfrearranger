@@ -29,6 +29,14 @@ public sealed partial class UiMeldungsDienst(IFensterProvider? fenster = null) :
         return await new UeberschreibenDialog(zieldatei).ShowDialog<bool>(besitzer);
     }
 
+    public async Task<bool> LoeschenBestaetigenAsync(int anzahl, CancellationToken ct = default)
+    {
+        if (fenster?.Hauptfenster is not Window besitzer)
+            return false;
+
+        return await new LoeschenDialog(anzahl).ShowDialog<bool>(besitzer);
+    }
+
     private void Setzen(string text, bool fehler)
     {
         IstFehler = fehler;

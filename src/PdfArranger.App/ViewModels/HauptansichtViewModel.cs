@@ -173,7 +173,30 @@ public sealed partial class HauptansichtViewModel : ObservableObject
         }
     }
 
-    private int RenderBreite => Math.Max(1, (int)Math.Round(KachelBreite));
+    /// <summary>Obergrenze der Render-Pixelbreite (Speicher bei Zoom 300 % mal Skalierung).</summary>
+    public const int MaxRenderBreite = 2400;
+
+    private double _skalierung = 1.0;
+
+    /// <summary>Skalierungsfaktor des Bildschirms (Standard 1.0).</summary>
+    public double Skalierung => _skalierung;
+
+    /// <summary>
+    /// Setzt den Skalierungsfaktor (HiDPI). Ungültige Werte werden ignoriert; bei Änderung wird neu gerendert.
+    /// Die Kachelgröße in dp bleibt unverändert.
+    /// </summary>
+    public void SkalierungSetzen(double faktor)
+    {
+        if (double.IsNaN(faktor) || double.IsInfinity(faktor) || faktor <= 0 || faktor.Equals(_skalierung))
+            return;
+        _skalierung = faktor;
+        _cache.Clear();
+        _cacheBreite = 0;
+        Aktualisieren();
+    }
+
+    private int RenderBreite =>
+        Math.Clamp((int)Math.Round(KachelBreite * _skalierung), 1, MaxRenderBreite);
 
     private void VorschauSicherstellen(KachelViewModel kachel)
     {
@@ -233,7 +256,9 @@ public sealed partial class HauptansichtViewModel : ObservableObject
 }
 
 /// <summary>Klick auf eine Kachel (Hook für AP16).</summary>
-public sealed class KachelKlickEventArgs(BlattId id) : EventArgs
+public sealed class KachelKlickEventArgs(BlattId id, KlickModus modus = KlickModus.Normal) : EventArgs
 {
     public BlattId Id { get; } = id;
+
+    public KlickModus Modus { get; } = modus;
 }

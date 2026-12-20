@@ -18,10 +18,16 @@ public sealed partial class MainWindowViewModel : ObservableObject
     private readonly IStatuszeile _statuszeile;
     private readonly IDateiDialogDienst _dateiDialog;
     private readonly ISpeicherDienst _speicherdienst;
+    private readonly IMeldungsDienst _meldungen;
+    private HauptansichtViewModel? _hauptansicht;
+
+    /// <summary>Ab dieser Anzahl markierter Blätter fragt Entf vor dem Löschen nach.</summary>
+    public const int LoeschRueckfrageAb = 5;
 
     public MainWindowViewModel(ILadedienst ladedienst, IStatuszeile statuszeile, IDateiDialogDienst dateiDialog,
-        ISpeicherDienst speicherdienst)
+        ISpeicherDienst speicherdienst, IMeldungsDienst meldungen)
     {
+        _meldungen = meldungen ?? throw new ArgumentNullException(nameof(meldungen));
         _speicherdienst = speicherdienst ?? throw new ArgumentNullException(nameof(speicherdienst));
         _dateiDialog = dateiDialog ?? throw new ArgumentNullException(nameof(dateiDialog));
         _ladedienst = ladedienst ?? throw new ArgumentNullException(nameof(ladedienst));
@@ -41,7 +47,24 @@ public sealed partial class MainWindowViewModel : ObservableObject
     public Sammlung Sammlung { get; }
 
     /// <summary>Kachelraster der Hauptansicht; wird vom CompositionRoot gesetzt (null, solange nicht zusammengesetzt).</summary>
-    public HauptansichtViewModel? Hauptansicht { get; set; }
+    public HauptansichtViewModel? Hauptansicht
+    {
+        get => _hauptansicht;
+        set
+        {
+            if (_hauptansicht is { } alt)
+            {
+                alt.KachelGeklickt -= OnKachelGeklickt;
+                alt.KachelEntfernenAngefordert -= OnKachelEntfernen;
+                alt.KachelDrehenAngefordert -= OnKachelDrehen;
+            }
+            _hauptansicht = value;
+            if (value is null) return;
+            value.KachelGeklickt += OnKachelGeklickt;
+            value.KachelEntfernenAngefordert += OnKachelEntfernen;
+            value.KachelDrehenAngefordert += OnKachelDrehen;
+        }
+    }
 
     public Markierung Markierung { get; }
 
@@ -127,7 +150,63 @@ public sealed partial class MainWindowViewModel : ObservableObject
     private void MarkierteNachRechtsDrehen() => Aendern(Bearbeitung.MarkierteNachRechtsDrehen);
 
     [RelayCommand(CanExecute = nameof(HatMarkierung))]
-    private void MarkierteLoeschen() => Aendern(() => Bearbeitung.MarkierteLoeschen());
+    private async Task MarkierteLoeschenAsync()
+    {
+        var anzahl = Sammlung.AnzahlMarkiert;
+        if (anzahl >= LoeschRueckfrageAb && !await _meldungen.LoeschenBestaetigenAsync(anzahl))
+            return;
+
+        Aendern(() => Bearbeitung.MarkierteLoeschen());
+    }
+
+    /// <summary>Klick, Strg+Klick oder Shift+Klick auf ein Blatt; Shift ohne Anker zeigt nur einen Hinweis.</summary>
+    public void KachelKlick(BlattId id, KlickModus modus)
+    {
+        if (!Sammlung.Enthaelt(id))
+            return;
+
+        switch (modus)
+        {
+            case KlickModus.Shift:
+                if (!Markierung.ShiftKlick(id))
+                {
+                    _meldungen.Informieren("Zuerst ein Blatt markieren");
+                    return;
+                }
+                break;
+            case KlickModus.Strg:
+                Markierung.StrgKlick(id);
+                break;
+            default:
+                Markierung.Klick(id);
+                break;
+        }
+        SammlungGeaendert();
+    }
+
+    /// <summary>Kontextmenü „Entfernen“: löscht nur dieses Blatt, ohne Rückfrage.</summary>
+    public void BlattEntfernen(BlattId id)
+    {
+        if (!Bearbeitung.Entfernen(id))
+            return;
+        SammlungGeaendert();
+        _meldungen.Informieren("Blatt entfernt");
+    }
+
+    public void BlattDrehen(BlattId id, bool nachLinks)
+    {
+        if (!Sammlung.Enthaelt(id))
+            return;
+        if (nachLinks) Bearbeitung.NachLinksDrehen(id);
+        else Bearbeitung.NachRechtsDrehen(id);
+        SammlungGeaendert();
+    }
+
+    private void OnKachelGeklickt(object? sender, KachelKlickEventArgs e) => KachelKlick(e.Id, e.Modus);
+
+    private void OnKachelEntfernen(object? sender, KachelEntfernenEventArgs e) => BlattEntfernen(e.Id);
+
+    private void OnKachelDrehen(object? sender, KachelDrehenEventArgs e) => BlattDrehen(e.Id, e.NachLinks);
 
     private bool HatBlaetter() => Sammlung.Anzahl > 0;
 

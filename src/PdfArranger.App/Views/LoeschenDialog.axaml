@@ -1,0 +1,17 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PdfArranger.App.Views.LoeschenDialog"
+        Title="Blätter löschen?"
+        Width="460" SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+  <StackPanel Margin="{StaticResource AbstandL}" Spacing="{StaticResource SpaceL}">
+    <TextBlock x:Name="Frage" TextWrapping="Wrap" />
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="{StaticResource SpaceM}">
+      <Button x:Name="AbbrechenButton" Content="Abbrechen" IsDefault="True" IsCancel="True"
+              MinWidth="{StaticResource ButtonMinBreite}" HorizontalContentAlignment="Center" />
+      <Button x:Name="LoeschenButton" Classes="gefaehrlich" Content="Löschen"
+              MinWidth="{StaticResource ButtonMinBreite}" HorizontalContentAlignment="Center" />
+    </StackPanel>
+  </StackPanel>
+</Window>

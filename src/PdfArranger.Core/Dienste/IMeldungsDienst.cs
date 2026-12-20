@@ -10,4 +10,7 @@ public interface IMeldungsDienst
 
     /// <summary>Rückfrage vor dem Überschreiben; true = überschreiben.</summary>
     Task<bool> UeberschreibenBestaetigenAsync(string zieldatei, CancellationToken ct = default);
+
+    /// <summary>Rückfrage vor dem Löschen mehrerer Blätter (kein Rückgängig); true = löschen.</summary>
+    Task<bool> LoeschenBestaetigenAsync(int anzahl, CancellationToken ct = default);
 }

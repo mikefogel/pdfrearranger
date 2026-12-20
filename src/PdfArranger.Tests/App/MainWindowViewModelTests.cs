@@ -24,7 +24,7 @@ public class MainWindowViewModelTests
     private static MainWindowViewModel Erstellen(out UiMeldungsDienst status)
     {
         status = new UiMeldungsDienst();
-        return new MainWindowViewModel(new FakeLadedienst(), status, new Fakes.FakeDateiDialogDienst(), new Fakes.FakeSpeicherDienst());
+        return new MainWindowViewModel(new FakeLadedienst(), status, new Fakes.FakeDateiDialogDienst(), new Fakes.FakeSpeicherDienst(), status);
     }
 
     private static MainWindowViewModel MitBlaettern(int anzahl)

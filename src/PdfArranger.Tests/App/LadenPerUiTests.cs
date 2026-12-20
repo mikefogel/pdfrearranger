@@ -26,7 +26,7 @@ public class LadenPerUiTests
     {
         var dialog = new FakeDateiDialogDienst { GewaehlteDateien = ["a.pdf", "b.pdf"] };
         var lade = new MerkLadedienst();
-        var vm = new MainWindowViewModel(lade, new UiMeldungsDienst(), dialog, new Fakes.FakeSpeicherDienst());
+        var vm = new MainWindowViewModel(lade, new UiMeldungsDienst(), dialog, new Fakes.FakeSpeicherDienst(), new Fakes.FakeMeldungsDienst());
         var geaendert = 0;
         vm.ZustandGeaendert += (_, _) => geaendert++;
 
@@ -41,7 +41,7 @@ public class LadenPerUiTests
     public async Task Abbruch_im_Dialog_laedt_nichts()
     {
         var lade = new MerkLadedienst();
-        var vm = new MainWindowViewModel(lade, new UiMeldungsDienst(), new FakeDateiDialogDienst(), new Fakes.FakeSpeicherDienst());
+        var vm = new MainWindowViewModel(lade, new UiMeldungsDienst(), new FakeDateiDialogDienst(), new Fakes.FakeSpeicherDienst(), new Fakes.FakeMeldungsDienst());
 
         await vm.PdfLadenCommand.ExecuteAsync(null);
 
@@ -53,7 +53,7 @@ public class LadenPerUiTests
     public async Task Nachladen_haengt_hinten_an_und_behaelt_Bestand()
     {
         var dialog = new FakeDateiDialogDienst { GewaehlteDateien = ["a.pdf"] };
-        var vm = new MainWindowViewModel(new MerkLadedienst(), new UiMeldungsDienst(), dialog, new Fakes.FakeSpeicherDienst());
+        var vm = new MainWindowViewModel(new MerkLadedienst(), new UiMeldungsDienst(), dialog, new Fakes.FakeSpeicherDienst(), new Fakes.FakeMeldungsDienst());
         await vm.PdfLadenCommand.ExecuteAsync(null);
         dialog.GewaehlteDateien = ["b.pdf"];
 
@@ -68,7 +68,7 @@ public class LadenPerUiTests
         var status = new UiMeldungsDienst();
         var lesen = new FakePdfLesedienst().MitPdf("a.pdf", 1);
         var lade = new Ladedienst(lesen, new FakeBlattPruefer(), status);
-        var vm = new MainWindowViewModel(lade, status, new FakeDateiDialogDienst(), new Fakes.FakeSpeicherDienst());
+        var vm = new MainWindowViewModel(lade, status, new FakeDateiDialogDienst(), new Fakes.FakeSpeicherDienst(), status);
 
         await vm.LadePfadeAsync(["notiz.txt"]);
 

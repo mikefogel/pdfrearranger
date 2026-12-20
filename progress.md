@@ -27,7 +27,7 @@ Spec-Quellen: spec/index.md, laden.md, hauptansicht.md, sammelspalte.md, speiche
 ## Phase E – Oberfläche
 - [x] AP14 Hauptfenster-Layout und ViewModels: Hauptansicht links, Sammelspalte rechts, Menü Datei („PDF laden…“, „Markierte Blätter speichern…“, deaktiviert ohne Markierung), Statuszeile für Meldungen. Prüfung: Fenster zeigt Layout, Menüzustände korrekt. (60-120 Min) – nach AP1, AP11-Schnittstelle
 - [x] AP15 Hauptansicht-View: Kachelraster mit Vorschau (asynchron, gecacht), Quelldatei, Seitennummer, Markierungsnummer, Drehungsdarstellung, Zoom. Prüfung: Laden einer Test-PDF zeigt Kacheln; Zoom und Drehung sichtbar. (90-150 Min) – nach AP14, AP7
-- [ ] AP16 Markieren per UI: Klick, Shift+Klick, Strg+Klick, Alle markieren, Markierung aufheben, Entf löscht alle markierten, Rechtsklick „Entfernen“ nur das angeklickte; Shift+Klick ohne Anker wirkungslos. Prüfung: manuelle Checkliste gegen hauptansicht.md. (45-90 Min) – nach AP15, AP4, AP6
+- [x] AP16 Markieren per UI: Klick, Shift+Klick, Strg+Klick, Alle markieren, Markierung aufheben, Entf löscht alle markierten, Rechtsklick „Entfernen“ nur das angeklickte; Shift+Klick ohne Anker wirkungslos. Prüfung: manuelle Checkliste gegen hauptansicht.md. (45-90 Min) – nach AP15, AP4, AP6
 - [ ] AP17 Sammelspalte-View: Vorschauliste, Markierungsnummer, Drehen-Schaltflächen und Kontextmenü, Löschen. Prüfung: Spalte spiegelt Hauptansicht, Drehung wirkt in beiden. (60-120 Min) – nach AP14, AP5, AP6
 - [ ] AP18 Drag & Drop in der Spalte: Umsortieren mit Einfügemarke, Zustandsänderung über AP5-Logik. Prüfung: Verschieben ändert Reihenfolge und Nummern; manuelle Prüfung. (60-120 Min) – nach AP17
 - [x] AP19 Laden per UI: Dateidialog (Mehrfachauswahl) und Drop von Dateien ins Fenster, Meldungen (Nicht-PDF, Fehlerdatei, übersprungene Leerblätter), laufendes Nachladen. Prüfung: beide Wege laden, Nachladen hängt hinten an, Zustand bleibt. (60-120 Min) – nach AP14, AP11
@@ -51,7 +51,7 @@ Summe aller Pakete grob 17-35 Std. Kritische Kette: AP1-AP2-AP4-AP5-AP11-AP14-AP
 ## Phase H – GUI-Überarbeitung (Designer-Review)
 - [x] AP25 GUI-Grundlagen: Styles/Theme.axaml (Hell/Dunkel, Farben, Abstände 4/8/16/24, Schriften 12/14/20, Radien), Mindest-/Startgröße, Menü-Kürzel und Zugriffstasten, Splitter 8 px, Statuszeile (Symbol+Text, Zähler rechts, Live-Region), Zoom-Leiste (+/− 44 dp, Tooltip), Kachel-Feinschliff (Abstände, Beschriftung 12, Tooltip, Fokus/Hover, Vorschau-Platzhalter und Fehlerdarstellung, Plakette oben links, HighQuality-Interpolation), Dialoge (Abbrechen links, OK/Überschreiben hervorgehoben, Fokus, Beschriftungen), Leerzustand und Drop-Feedback in der Hauptansicht. Prüfung: App startet, Hell/Dunkel sichtbar korrekt, Tests grün. (120-240 Min) – vor AP16/AP17
 - [x] AP26 DropPfade: file://-URIs mit Prozent-Kodierung (Linux/Wayland) verarbeiten, Test. (20-45 Min) – parallel zu AP25
-- [ ] AP27 Vorschauschärfe auf HiDPI: RenderScaling bei Zielbreite der Vorschau berücksichtigen. (30-60 Min) – nach AP25
+- [x] AP27 Vorschauschärfe auf HiDPI: RenderScaling bei Zielbreite der Vorschau berücksichtigen. (30-60 Min) – nach AP25
 
 ## Hinweis zu AP16/AP17
 AP16 und AP17 setzen die Vorgaben aus spec/hauptansicht.md („Bedienung und Rückmeldung“) und spec/sammelspalte.md („Aufbau und Bedienung“) um: Tastatur, Rückfrage ab 5 Blättern beim Löschen, Hinweis bei Shift+Klick ohne Anker, Hauptschaltfläche „Speichern…“, Sammelspalte 320 px.

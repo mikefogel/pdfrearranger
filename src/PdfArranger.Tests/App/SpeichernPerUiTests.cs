@@ -18,7 +18,7 @@ public class SpeichernPerUiTests
 
     private static MainWindowViewModel Erstellen(FakeSpeicherDienst speicher, int blaetter, bool allesMarkieren)
     {
-        var vm = new MainWindowViewModel(new KeinLadedienst(), new UiMeldungsDienst(), new FakeDateiDialogDienst(), speicher);
+        var vm = new MainWindowViewModel(new KeinLadedienst(), new UiMeldungsDienst(), new FakeDateiDialogDienst(), speicher, new Fakes.FakeMeldungsDienst());
         for (var i = 1; i <= blaetter; i++)
             vm.Sammlung.Hinzufuegen(new Blatt("a.pdf", i));
         if (allesMarkieren)

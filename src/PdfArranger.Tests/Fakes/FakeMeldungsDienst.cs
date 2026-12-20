@@ -17,6 +17,17 @@ public sealed class FakeMeldungsDienst : IMeldungsDienst
 
     public bool UeberschreibenErlauben { get; set; } = true;
 
+    /// <summary>Anzahlen, zu denen nach dem Löschen gefragt wurde.</summary>
+    public List<int> LoeschRueckfragen { get; } = [];
+
+    public bool LoeschenErlauben { get; set; } = true;
+
+    public Task<bool> LoeschenBestaetigenAsync(int anzahl, CancellationToken ct = default)
+    {
+        LoeschRueckfragen.Add(anzahl);
+        return Task.FromResult(LoeschenErlauben);
+    }
+
     public void Informieren(string text) => _informationen.Add(text);
 
     public void FehlerMelden(string text) => _fehler.Add(text);

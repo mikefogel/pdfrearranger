@@ -4,6 +4,7 @@
 - Die Hauptansicht zeigt alle geladenen Blätter als Vorschaubilder (Kacheln) in einem Raster, in Ladereihenfolge.
 - Jede Kachel zeigt: Vorschau, Quelldatei und Seitennummer.
 - Die Vorschaugröße ist einstellbar (Zoom): 25 % bis 300 %, Schrittweite 25 %, Standard 100 %. Die Einstellung wird gemerkt.
+- Vorschauen werden mit der Bildschirmskalierung (HiDPI) gerendert: Pixelbreite = Kachelbreite × Skalierungsfaktor, höchstens 2400 px; die Kachelgröße bleibt unverändert. Ändert sich der Faktor (z. B. anderer Monitor), werden die Vorschauen neu gerendert.
 - Gedrehte Blätter (aus der Sammelspalte) werden auch hier gedreht dargestellt.
 
 ## Markieren

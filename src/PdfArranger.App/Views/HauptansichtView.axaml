@@ -69,7 +69,7 @@
     </Border>
     <Panel>
       <ScrollViewer x:Name="Scroller" HorizontalScrollBarVisibility="Disabled">
-        <ItemsControl ItemsSource="{Binding Kacheln}" Margin="{StaticResource AbstandRasterRand}">
+        <ItemsControl x:Name="Raster" ItemsSource="{Binding Kacheln}" Margin="{StaticResource AbstandRasterRand}">
           <ItemsControl.ItemsPanel>
             <ItemsPanelTemplate>
               <WrapPanel />
@@ -79,6 +79,14 @@
             <DataTemplate x:DataType="vm:KachelViewModel">
               <Border Classes="fokus" ToolTip.Tip="{Binding Dateiname}"
                       AutomationProperties.Name="{Binding AutomationName}">
+                <Border.ContextMenu>
+                  <ContextMenu>
+                    <MenuItem Header="Nach _links drehen" Click="OnKontextNachLinks" />
+                    <MenuItem Header="Nach _rechts drehen" Click="OnKontextNachRechts" />
+                    <Separator />
+                    <MenuItem Header="_Entfernen" Click="OnKontextEntfernen" />
+                  </ContextMenu>
+                </Border.ContextMenu>
                 <Border Classes="kachel" Classes.markiert="{Binding IstMarkiert}">
                   <StackPanel Spacing="{StaticResource SpaceXS}">
                     <Panel Width="{Binding Breite}" Height="{Binding Hoehe}">
