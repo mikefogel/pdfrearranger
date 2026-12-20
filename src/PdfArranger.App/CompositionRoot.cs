@@ -33,6 +33,15 @@ public static class CompositionRoot
             haupt.Hauptansicht = ansicht;
             return ansicht;
         });
+        services.AddSingleton<SammelspalteViewModel>(sp =>
+        {
+            var haupt = sp.GetRequiredService<MainWindowViewModel>();
+            // Hauptansicht zuerst auflösen: Ihre Kacheln müssen bei ZustandGeaendert vor der Spalte aktuell sein.
+            var ansicht = sp.GetRequiredService<HauptansichtViewModel>();
+            var spalte = new SammelspalteViewModel(haupt, ansicht, sp.GetRequiredService<IEinstellungenDienst>());
+            haupt.Sammelspalte = spalte;
+            return spalte;
+        });
         return services.BuildServiceProvider(new ServiceProviderOptions
         {
             ValidateOnBuild = true,

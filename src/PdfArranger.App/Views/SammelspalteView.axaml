@@ -1,0 +1,186 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PdfArranger.App.ViewModels"
+             xmlns:views="using:PdfArranger.App.Views"
+             x:Class="PdfArranger.App.Views.SammelspalteView"
+             x:DataType="vm:SammelspalteViewModel">
+  <UserControl.Styles>
+    <!-- Zeile: Fokusring außen (2 px reserviert), darin die Karte mit 3 px Rahmen (Markierung: Akzent + Tönung). -->
+    <Style Selector="Border.zeile">
+      <Setter Property="Focusable" Value="True" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="{StaticResource RandFokus}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="CornerRadius" Value="{StaticResource RadiusM}" />
+      <Setter Property="Margin" Value="0,4" />
+    </Style>
+    <Style Selector="Border.zeile:focus-visible">
+      <Setter Property="BorderBrush" Value="{DynamicResource FokusRingBrush}" />
+    </Style>
+    <Style Selector="Border.karte">
+      <Setter Property="BorderThickness" Value="{StaticResource RandKachel}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="CornerRadius" Value="{StaticResource RadiusM}" />
+      <Setter Property="Padding" Value="{StaticResource AbstandS}" />
+      <Setter Property="MinHeight" Value="{StaticResource SammelspalteZeileMinHoehe}" />
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Border.zeile:pointerover > Border.karte">
+      <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
+    </Style>
+    <Style Selector="Border.karte.markiert">
+      <Setter Property="BorderBrush" Value="{DynamicResource AkzentBrush}" />
+      <Setter Property="Background" Value="{DynamicResource MarkiertBrush}" />
+    </Style>
+    <Style Selector="Border.sp-nummer">
+      <Setter Property="Background" Value="{DynamicResource AkzentBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource FlaecheBrush}" />
+      <Setter Property="BorderThickness" Value="{StaticResource RandPlakette}" />
+      <Setter Property="CornerRadius" Value="{StaticResource RadiusPlakette}" />
+      <Setter Property="MinWidth" Value="{StaticResource PlaketteGroesse}" />
+      <Setter Property="Height" Value="{StaticResource PlaketteGroesse}" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+      <Setter Property="Margin" Value="-6,-6,0,0" />
+    </Style>
+    <Style Selector="Border.sp-papier">
+      <Setter Property="Background" Value="{DynamicResource PapierBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource PapierRandBrush}" />
+      <Setter Property="BorderThickness" Value="{StaticResource RandPapier}" />
+    </Style>
+    <!-- Drehschaltflächen: dezent (40 %), bei Hover/Fokus der Zeile voll sichtbar. -->
+    <Style Selector="Button.drehen">
+      <Setter Property="Width" Value="{StaticResource DrehenSchaltflaeche}" />
+      <Setter Property="Height" Value="{StaticResource DrehenSchaltflaeche}" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Opacity" Value="0.4" />
+    </Style>
+    <Style Selector="Border.zeile:pointerover Button.drehen">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="Border.zeile:focus-within Button.drehen">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="Button.drehen:pointerover">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="Button.drehen:focus-visible">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+  </UserControl.Styles>
+  <Border Background="{DynamicResource KachelFlaecheBrush}">
+    <DockPanel>
+      <!-- Kopf -->
+      <StackPanel DockPanel.Dock="Top" Margin="{StaticResource AbstandM}" Spacing="{StaticResource SpaceXS}">
+        <TextBlock Text="{Binding Titel}" FontSize="{StaticResource FontTitel}" FontWeight="SemiBold" />
+        <TextBlock Text="{Binding ZaehlerText}" Foreground="{DynamicResource SekundaerTextBrush}"
+                   AutomationProperties.LiveSetting="Polite" />
+      </StackPanel>
+      <!-- Hauptschaltfläche -->
+      <Border DockPanel.Dock="Bottom" Padding="{StaticResource AbstandM}"
+              BorderThickness="{StaticResource RandOben}" BorderBrush="{DynamicResource TrennlinieBrush}">
+        <Panel Background="Transparent" ToolTip.Tip="{Binding SpeichernTooltip}">
+          <Button Classes="accent" Content="Speichern…" Command="{Binding SpeichernCommand}"
+                  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                  VerticalContentAlignment="Center"
+                  Height="{StaticResource SpeichernHoehe}" FontSize="{StaticResource FontNormal}"
+                  AutomationProperties.Name="Markierte Blätter speichern" />
+        </Panel>
+      </Border>
+      <Panel>
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+          <ItemsControl x:Name="Liste" ItemsSource="{Binding Eintraege}" Margin="{StaticResource AbstandS}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:SammelspaltenEintrag">
+                <StackPanel>
+                  <!-- Abschnittskopf mit feiner Trennlinie -->
+                  <StackPanel IsVisible="{Binding HatAbschnittKopf}" Margin="0,8,0,4">
+                    <Border BorderThickness="{StaticResource RandOben}" BorderBrush="{DynamicResource TrennlinieBrush}"
+                            Margin="0,0,0,4" />
+                    <TextBlock Text="{Binding AbschnittKopf}" FontSize="{StaticResource FontKlein}"
+                               FontWeight="SemiBold" Foreground="{DynamicResource SekundaerTextBrush}" />
+                  </StackPanel>
+                  <Border Classes="zeile" ToolTip.Tip="{Binding Dateiname}"
+                          AutomationProperties.Name="{Binding AutomationName}">
+                    <Border.ContextMenu>
+                      <ContextMenu>
+                        <MenuItem Header="Nach _links drehen" Click="OnKontextNachLinks" />
+                        <MenuItem Header="Nach _rechts drehen" Click="OnKontextNachRechts" />
+                        <Separator />
+                        <MenuItem Header="_Entfernen" Click="OnKontextEntfernen" />
+                      </ContextMenu>
+                    </Border.ContextMenu>
+                    <Border Classes="karte" Classes.markiert="{Binding Kachel.IstMarkiert}">
+                      <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+                        <!-- Platzhalter für den Ziehgriff (AP18) -->
+                        <PathIcon x:Name="Ziehgriff" Grid.Column="0" Data="{StaticResource IconZiehgriff}"
+                                  Width="{StaticResource IconGroesse}" Height="{StaticResource IconGroesse}"
+                                  VerticalAlignment="Center" Margin="0,0,8,0"
+                                  Foreground="{DynamicResource SekundaerTextBrush}" />
+                        <Panel Grid.Column="1" Width="{StaticResource SammelspalteMiniaturBreite}"
+                               Height="{StaticResource SammelspalteMiniaturHoehe}" VerticalAlignment="Center"
+                               Margin="0,0,8,0">
+                          <Border Classes="sp-papier">
+                            <LayoutTransformControl>
+                              <LayoutTransformControl.LayoutTransform>
+                                <RotateTransform Angle="{Binding Kachel.DrehungGrad}" />
+                              </LayoutTransformControl.LayoutTransform>
+                              <Image Source="{Binding Kachel.Vorschau, Converter={x:Static views:BilddatenZuBitmapConverter.Instanz}}"
+                                     Stretch="Uniform" RenderOptions.BitmapInterpolationMode="HighQuality" />
+                            </LayoutTransformControl>
+                          </Border>
+                          <ProgressBar IsIndeterminate="True" IsVisible="{Binding Kachel.VorschauLaedt}"
+                                       Width="32" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       AutomationProperties.Name="Vorschau wird geladen" />
+                          <PathIcon IsVisible="{Binding Kachel.VorschauFehlgeschlagen}"
+                                    Data="{StaticResource IconWarnung}"
+                                    Width="{StaticResource IconGroesse}" Height="{StaticResource IconGroesse}"
+                                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                                    Foreground="{DynamicResource PapierTextBrush}"
+                                    ToolTip.Tip="Vorschau nicht verfügbar" />
+                          <Border Classes="sp-nummer" IsVisible="{Binding Kachel.IstMarkiert}">
+                            <TextBlock Text="{Binding Kachel.MarkierungsNummer}"
+                                       Foreground="{DynamicResource AkzentTextBrush}"
+                                       FontSize="{StaticResource FontKlein}" FontWeight="SemiBold"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       Margin="{StaticResource AbstandPlakette}" />
+                          </Border>
+                        </Panel>
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="0,0,4,0">
+                          <TextBlock Text="{Binding Dateiname}" TextTrimming="CharacterEllipsis"
+                                     ToolTip.Tip="{Binding Dateiname}" />
+                          <TextBlock Text="{Binding SeitenText}" FontSize="{StaticResource FontKlein}"
+                                     Foreground="{DynamicResource SekundaerTextBrush}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+                          <Button Classes="drehen" Command="{Binding NachLinksDrehenCommand}"
+                                  AutomationProperties.Name="Blatt nach links drehen"
+                                  ToolTip.Tip="Nach links drehen">
+                            <PathIcon Data="{StaticResource IconDrehenLinks}" Width="20" Height="20" />
+                          </Button>
+                          <Button Classes="drehen" Command="{Binding NachRechtsDrehenCommand}"
+                                  AutomationProperties.Name="Blatt nach rechts drehen"
+                                  ToolTip.Tip="Nach rechts drehen">
+                            <PathIcon Data="{StaticResource IconDrehenRechts}" Width="20" Height="20" />
+                          </Button>
+                        </StackPanel>
+                      </Grid>
+                    </Border>
+                  </Border>
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+        <!-- Leerzustand -->
+        <TextBlock IsVisible="{Binding IstLeer}" IsHitTestVisible="False"
+                   Text="Noch keine Blätter. PDF laden oder hierher ziehen."
+                   TextWrapping="Wrap" TextAlignment="Center" MaxWidth="240" Margin="{StaticResource AbstandM}"
+                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                   Foreground="{DynamicResource SekundaerTextBrush}" />
+      </Panel>
+    </DockPanel>
+  </Border>
+</UserControl>

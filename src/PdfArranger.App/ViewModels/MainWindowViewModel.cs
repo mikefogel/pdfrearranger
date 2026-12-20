@@ -66,6 +66,9 @@ public sealed partial class MainWindowViewModel : ObservableObject
         }
     }
 
+    /// <summary>Sammelspalte; wird vom CompositionRoot gesetzt (null, solange nicht zusammengesetzt).</summary>
+    public SammelspalteViewModel? Sammelspalte { get; set; }
+
     public Markierung Markierung { get; }
 
     public Bearbeitung Bearbeitung { get; }

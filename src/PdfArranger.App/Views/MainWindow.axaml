@@ -61,20 +61,16 @@
                    Foreground="{DynamicResource SekundaerTextBrush}" />
       </Grid>
     </Border>
-    <Grid>
+    <Grid x:Name="Spalten">
       <Grid.ColumnDefinitions>
         <ColumnDefinition Width="*" MinWidth="360" />
         <ColumnDefinition Width="Auto" />
         <ColumnDefinition Width="320" MinWidth="240" />
       </Grid.ColumnDefinitions>
       <views:HauptansichtView Grid.Column="0" x:Name="HauptansichtBereich" DataContext="{Binding Hauptansicht}" />
-      <GridSplitter Grid.Column="1" Classes="trenner" ResizeDirection="Columns"
+      <GridSplitter Grid.Column="1" Classes="trenner" ResizeDirection="Columns" DragCompleted="OnTrennerFertig"
                     AutomationProperties.Name="Trenner zwischen Hauptansicht und Sammelspalte" />
-      <!-- Platzhalter: Sammelspalte (AP17) -->
-      <Border Grid.Column="2" x:Name="SammelspalteBereich" Padding="{StaticResource AbstandM}"
-              Background="{DynamicResource KachelFlaecheBrush}">
-        <TextBlock Text="Sammelspalte" Foreground="{DynamicResource SekundaerTextBrush}" />
-      </Border>
+      <views:SammelspalteView Grid.Column="2" x:Name="SammelspalteBereich" DataContext="{Binding Sammelspalte}" />
     </Grid>
   </DockPanel>
 </Window>

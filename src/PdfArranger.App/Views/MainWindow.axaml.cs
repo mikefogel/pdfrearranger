@@ -17,6 +17,37 @@ public partial class MainWindow : Window
         AddHandler(DragDrop.DropEvent, OnDrop);
     }
 
+    private SammelspalteViewModel? _beobachteteSpalte;
+
+    private ColumnDefinition SammelspalteSpalte => Spalten.ColumnDefinitions[2];
+
+    protected override void OnDataContextChanged(EventArgs e)
+    {
+        base.OnDataContextChanged(e);
+        if (_beobachteteSpalte is { } alt)
+            alt.PropertyChanged -= OnSpalteGeaendert;
+        _beobachteteSpalte = (DataContext as MainWindowViewModel)?.Sammelspalte;
+        if (_beobachteteSpalte is { } neu)
+        {
+            neu.PropertyChanged += OnSpalteGeaendert;
+            SammelspalteSpalte.Width = new GridLength(neu.Breite);
+        }
+    }
+
+    // Reine View-Logik: gemerkte Breite auf die Spalte anwenden, Trenner-Ergebnis zurückmelden.
+    private void OnSpalteGeaendert(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(SammelspalteViewModel.Breite) && sender is SammelspalteViewModel spalte
+            && Math.Abs(SammelspalteSpalte.ActualWidth - spalte.Breite) > 0.5)
+            SammelspalteSpalte.Width = new GridLength(spalte.Breite);
+    }
+
+    private void OnTrennerFertig(object? sender, Avalonia.Input.VectorEventArgs e)
+    {
+        if (_beobachteteSpalte is { } spalte)
+            _ = spalte.BreiteMerkenAsync(SammelspalteSpalte.ActualWidth);
+    }
+
     private HauptansichtViewModel? Hauptansicht => (DataContext as MainWindowViewModel)?.Hauptansicht;
 
     // Reine View-Logik: Drop-Feedback (gestrichelter Rahmen) beim Ziehen von Dateien über das Fenster.

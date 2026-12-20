@@ -7,6 +7,7 @@ public sealed class JsonEinstellungenDienst(IEinstellungenOrt ort) : IEinstellun
 {
     private const string SchluesselEntfernen = "gespeicherteEntfernen";
     private const string SchluesselZoom = "zoomProzent";
+    private const string SchluesselBreite = "sammelspalteBreite";
 
     private readonly string _pfad = ort?.DateiPfad ?? throw new ArgumentNullException(nameof(ort));
     private readonly SemaphoreSlim _sperre = new(1, 1);
@@ -40,6 +41,7 @@ public sealed class JsonEinstellungenDienst(IEinstellungenOrt ort) : IEinstellun
             {
                 [SchluesselEntfernen] = einstellungen.GespeicherteEntfernen,
                 [SchluesselZoom] = einstellungen.ZoomProzent,
+                [SchluesselBreite] = einstellungen.SammelspalteBreite,
             }, new JsonSerializerOptions { WriteIndented = true });
 
             // Atomar: erst in Temp-Datei schreiben, dann ersetzen.
@@ -78,7 +80,14 @@ public sealed class JsonEinstellungenDienst(IEinstellungenOrt ort) : IEinstellun
                 && Einstellungen.IstGueltigerZoom(wert))
                 zoom = wert;
 
-            return new Einstellungen { GespeicherteEntfernen = entfernen, ZoomProzent = zoom };
+            var breite = Einstellungen.SammelspalteBreiteStandard;
+            if (wurzel.TryGetProperty(SchluesselBreite, out var b)
+                && b.ValueKind == JsonValueKind.Number
+                && b.TryGetDouble(out var breitenWert)
+                && double.IsFinite(breitenWert))
+                breite = (int)Math.Round(Math.Clamp(breitenWert, 0, int.MaxValue));
+
+            return new Einstellungen { GespeicherteEntfernen = entfernen, ZoomProzent = zoom, SammelspalteBreite = breite };
         }
         catch (JsonException)
         {

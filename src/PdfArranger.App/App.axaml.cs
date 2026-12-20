@@ -22,6 +22,7 @@ public partial class App : Application
         {
             var hauptansicht = _services.GetRequiredService<HauptansichtViewModel>();
             _ = hauptansicht.InitialisierenAsync();
+            _ = _services.GetRequiredService<SammelspalteViewModel>().InitialisierenAsync();
             var fenster = new MainWindow
             {
                 DataContext = _services.GetRequiredService<MainWindowViewModel>()
