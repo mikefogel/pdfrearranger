@@ -4,7 +4,7 @@ Schichten (lose gekoppelt, Abhängigkeit nur nach unten): Modell (reine Datentyp
 Spec-Quellen: spec/index.md, laden.md, hauptansicht.md, sammelspalte.md, speichern.md.
 
 ## Phase A – Fundament
-- [ ] AP1 Solution-Gerüst: Projekte Core (Modell+Dienste), App (Avalonia, ViewModels/Views), Tests; DI-Container; leeres Hauptfenster mit Menü „Datei“. Prüfung: baut, startet, Tests laufen. (45-90 Min)
+- [x] AP1 Solution-Gerüst: Projekte Core (Modell+Dienste), App (Avalonia, ViewModels/Views), Tests; DI-Container; leeres Hauptfenster mit Menü „Datei“. Prüfung: baut, startet, Tests laufen. (45-90 Min)
 - [ ] AP2 Modell: Blatt (Quelldatei, Seitennummer, Drehung, Id), Sammlung/Sitzungszustand (Reihenfolge, Markierungen) als reine Klassen ohne UI/PDF-Bezug. Prüfung: Unit-Tests für Konstruktion/Gleichheit. (30-60 Min) – nach AP1
 - [ ] AP3 Dienst-Schnittstellen: IPdfLesedienst (Seitenzahl, Rendern), IPdfSchreibdienst, IDateiDialogDienst, IMeldungsDienst, IEinstellungenDienst; Fakes für Tests. Prüfung: kompiliert, Fakes nutzbar. (30-60 Min) – nach AP2
 
@@ -36,6 +36,10 @@ Spec-Quellen: spec/index.md, laden.md, hauptansicht.md, sammelspalte.md, speiche
 ## Phase F – Abschluss
 - [ ] AP21 Ende-zu-Ende-Abnahme: Durchlauf aller Spec-Abschnitte mit echten PDFs (inkl. Scans mit Rauschen, Formular-PDF, große Datei); Abweichungen als Pakete nachtragen; Spezifikation bei Verhaltensänderungen im selben Schritt anpassen. Prüfung: Checkliste je Spec-Satz abgehakt. (60-120 Min) – nach allen
 - [ ] AP22 Aufräumen: README-Kurzhinweis zum Bauen, progress.md löschen (erst nach Freigabe, wenn alles gebaut und getestet). (15-30 Min) – nach AP21
+
+## Phase G – Linux (Fedora)
+- [ ] AP23 Plattformunabhängigkeit: keine Windows-spezifischen APIs, Pfade/Einstellungsordner plattformneutral, native PDF-Binärdateien für win-x64 und linux-x64. Prüfung: Build und Tests laufen unter Windows und Fedora. (60-120 Min) – laufend, spätestens nach AP7/AP13
+- [ ] AP24 Linux-Abnahme und Auslieferung: `dotnet publish -r linux-x64`, Start unter Fedora (Drag & Drop, Dateidialog, Rendering prüfen); Paketform (RPM/Flatpak) mit Nutzer klären. Prüfung: App läuft auf Fedora. (60-120 Min) – nach AP20
 
 ## Zeit (Schätzung)
 Summe aller Pakete grob 17-35 Std. Kritische Kette: AP1-AP2-AP4-AP5-AP11-AP14-AP15-AP17-AP18-AP21 etwa 11-22 Std. Parallel möglich: Phase B (AP4-AP6) mit Phase C (AP7-AP10); AP13 jederzeit nach AP3; AP19/AP20 nach AP14 parallel.

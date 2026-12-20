@@ -5,6 +5,7 @@ Ein Desktop-Werkzeug nach dem Vorbild von „PDF Arranger“: PDF-Dateien werden
 
 ## Technik
 - Desktop-Anwendung, C# / Avalonia UI (laut Agent `software-developer`). (bestätigt)
+- Zielplattformen: **Windows und Linux (Fedora)**. Der Code ist plattformunabhängig (keine Windows-spezifischen APIs, Pfade über `Path`, Einstellungen im jeweils üblichen Benutzerordner, z. B. `%APPDATA%` bzw. `~/.config`). Die PDF-Bibliothek muss native Binärdateien für Windows (x64) und Linux (x64) liefern. Linux-Auslieferung: eigenständig veröffentlichte Version (`dotnet publish`, linux-x64), optional als Paket für Fedora (RPM/Flatpak) – offen.
 - PDF-Bibliothek: PDFium-basiert (z. B. PDFiumCore) zum Lesen, Rendern und Übernehmen von Seiten samt Formularfeldern. Ob Formularfelder dabei vollständig erhalten bleiben, wird früh mit einem Test (AP10) geprüft; bei Bedarf wird für das Schreiben eine andere Bibliothek mit passender Lizenz gewählt und hier vermerkt.
 - Aktueller Stand: nur Spezifikation, noch kein Code.
 

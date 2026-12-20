@@ -1,0 +1,17 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:PdfArranger.App.ViewModels"
+        x:Class="PdfArranger.App.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="{Binding Titel}"
+        Width="1100" Height="700">
+  <DockPanel>
+    <Menu DockPanel.Dock="Top">
+      <MenuItem Header="_Datei">
+        <MenuItem Header="PDF laden…" Command="{Binding PdfLadenCommand}" />
+        <MenuItem Header="Markierte Blätter speichern…" Command="{Binding MarkierteBlaetterSpeichernCommand}" />
+      </MenuItem>
+    </Menu>
+    <Grid />
+  </DockPanel>
+</Window>
