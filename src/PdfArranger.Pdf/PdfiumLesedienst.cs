@@ -89,7 +89,7 @@ public sealed class PdfiumLesedienst : IPdfLesedienst
     }
 
     /// <summary>Geöffnetes Dokument; hält die Dateibytes gepinnt, solange PDFium darauf zugreift.</summary>
-    private sealed class Dokument : IDisposable
+    internal sealed class Dokument : IDisposable
     {
         private GCHandle _pin;
 

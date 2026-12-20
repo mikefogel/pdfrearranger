@@ -47,14 +47,16 @@ public sealed class Markierung
         if (Anker is not { } anker)
             return false;
 
-        var von = _sammlung.IndexVon(anker);
-        var bis = _sammlung.IndexVon(id);
-        var schritt = von <= bis ? 1 : -1;
-        for (var i = von; i != bis + schritt; i += schritt)
+        var ansicht = _sammlung.Hauptansicht;
+        var von = _sammlung.HauptansichtIndexVon(anker);
+        var bis = _sammlung.HauptansichtIndexVon(id);
+        for (var i = Math.Min(von, bis); i <= Math.Max(von, bis); i++)
         {
-            var blattId = _sammlung.Blaetter[i].Id;
+            var blattId = ansicht[i].Id;
             if (!_sammlung.IstMarkiert(blattId))
                 _sammlung.Markieren(blattId);
+            else
+                _sammlung.AnEndeDesMarkiertenBlocksSchieben(blattId);
         }
         _anker = id;
         return true;
@@ -63,13 +65,14 @@ public sealed class Markierung
     /// <summary>Markiert alle Blätter in Reihenfolge der Ansicht; bereits Markierte behalten ihre Position.</summary>
     public void AlleMarkieren()
     {
-        foreach (var blatt in _sammlung.Blaetter)
+        var ansicht = _sammlung.Hauptansicht;
+        foreach (var blatt in ansicht)
         {
             if (!_sammlung.IstMarkiert(blatt.Id))
                 _sammlung.Markieren(blatt.Id);
         }
-        if (_sammlung.Anzahl > 0)
-            _anker = _sammlung.Blaetter[^1].Id;
+        if (ansicht.Count > 0)
+            _anker = ansicht[^1].Id;
     }
 
     public void MarkierungAufheben()

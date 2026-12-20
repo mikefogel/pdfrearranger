@@ -19,3 +19,7 @@
 
 ## Offen
 - Genaue Toleranzschwelle der Rauscherkennung (wird bei der Umsetzung anhand von Beispielscans festgelegt). Leitlinie: Die Schwelle ist **eher niedrig** angesetzt, damit nie ein Blatt mit echtem Inhalt als leer entfernt wird. Übersehene leere Blätter werden bei Bedarf manuell markiert und gelöscht.
+
+## Umsetzung der Leer-Erkennung (AP8)
+- `IBlattPruefer` (Core); Implementierung `PdfiumBlattPruefer` (Pdf): Seite ohne Seitenobjekte und ohne Annotationen gilt sofort als leer (Strukturprüfung über PDFium); sonst entscheidet die Bildprüfung (`BildPruefer`, plattformunabhängig) auf dem gerenderten Bild. Vorhandene Objekte allein machen ein Blatt nicht zum Inhalt (z. B. weißer Text).
+- Bildprüfung: Hintergrund = Median-Helligkeit; Tinte = Abweichung ≥ Kontrast; Randstreifen wird ignoriert; Inhalt = zusammenhängender Tintenfleck ≥ Mindestgröße. Vorläufige Standardwerte (`BlattPruefOptionen`): Kontrast 48, Fleck 12 Pixel, Rand 6 %, Renderbreite 800. Endgültige Kalibrierung: AP9.

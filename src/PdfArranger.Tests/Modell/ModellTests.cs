@@ -122,10 +122,10 @@ public class SammlungTests
         var (s, a, b, c) = Beispiel();
         s.Markieren(c.Id);
         s.Markieren(a.Id);
-        Assert.Equal(1, s.MarkierungsNummer(a.Id));
-        Assert.Equal(2, s.MarkierungsNummer(c.Id));
+        Assert.Equal(1, s.MarkierungsNummer(c.Id));
+        Assert.Equal(2, s.MarkierungsNummer(a.Id));
         Assert.Null(s.MarkierungsNummer(b.Id));
-        Assert.Equal([a, c], s.MarkierteBlaetter);
+        Assert.Equal([c, a], s.MarkierteBlaetter);
     }
 
     [Fact]

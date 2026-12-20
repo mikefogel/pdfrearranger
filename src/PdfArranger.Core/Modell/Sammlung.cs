@@ -5,7 +5,7 @@ namespace PdfArranger.Core.Modell;
 /// Die Markierungsnummer ergibt sich aus der Position unter den markierten Blättern in Spaltenreihenfolge.
 /// Regeln zum Markieren/Umsortieren (AP4-AP6) bauen auf diesen Grundoperationen auf.
 /// </summary>
-public sealed class Sammlung
+public sealed partial class Sammlung
 {
     private readonly List<Blatt> _blaetter = [];
     private readonly HashSet<BlattId> _markiert = [];
@@ -27,6 +27,23 @@ public sealed class Sammlung
         if (Enthaelt(blatt.Id))
             throw new InvalidOperationException($"Blatt {blatt.Id} ist bereits enthalten.");
         _blaetter.Add(blatt);
+        LadepositionVergeben(blatt.Id);
+    }
+
+    /// <summary>Ersetzt ein Blatt an gleicher Position (gleiche Id); Markierung bleibt erhalten.</summary>
+    public void Ersetzen(Blatt neu)
+    {
+        ArgumentNullException.ThrowIfNull(neu);
+        _blaetter[IndexVon(neu.Id)] = neu;
+    }
+
+    /// <summary>Entfernt das Blatt samt Markierung; false, wenn es nicht enthalten war.</summary>
+    public bool Entfernen(BlattId id)
+    {
+        var entfernt = _blaetter.RemoveAll(b => b.Id == id) > 0;
+        _markiert.Remove(id);
+        _ladeposition.Remove(id);
+        return entfernt;
     }
 
     public bool Enthaelt(BlattId id) => _blaetter.Exists(b => b.Id == id);
@@ -42,12 +59,21 @@ public sealed class Sammlung
     public void Markieren(BlattId id)
     {
         IndexVon(id);
-        _markiert.Add(id);
+        if (_markiert.Add(id))
+            AnEndeDesMarkiertenBlocksSchieben(id);
     }
 
-    public void MarkierungAufheben(BlattId id) => _markiert.Remove(id);
+    public void MarkierungAufheben(BlattId id)
+    {
+        if (_markiert.Remove(id))
+            AnLadepositionZurueckSchieben(id);
+    }
 
-    public void AlleMarkierungenAufheben() => _markiert.Clear();
+    public void AlleMarkierungenAufheben()
+    {
+        foreach (var blatt in MarkierteBlaetter)
+            MarkierungAufheben(blatt.Id);
+    }
 
     /// <summary>Markierungsnummer (ab 1) oder null, wenn das Blatt nicht markiert ist.</summary>
     public int? MarkierungsNummer(BlattId id)

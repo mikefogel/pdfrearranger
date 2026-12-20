@@ -10,6 +10,8 @@ public static class PdfServiceCollectionExtensions
     {
         ArgumentNullException.ThrowIfNull(services);
         services.AddSingleton<IPdfLesedienst, PdfiumLesedienst>();
+        services.AddSingleton(BlattPruefOptionen.Standard);
+        services.AddSingleton<IBlattPruefer, PdfiumBlattPruefer>();
         return services;
     }
 }
