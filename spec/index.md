@@ -7,7 +7,7 @@ Ein Desktop-Werkzeug nach dem Vorbild von „PDF Arranger“: PDF-Dateien werden
 - Desktop-Anwendung, C# / Avalonia UI (laut Agent `software-developer`). (bestätigt)
 - Zielplattformen: **Windows und Linux (Fedora)**. Der Code ist plattformunabhängig (keine Windows-spezifischen APIs, Pfade über `Path`, Einstellungen im jeweils üblichen Benutzerordner, z. B. `%APPDATA%` bzw. `~/.config`). Die PDF-Bibliothek muss native Binärdateien für Windows (x64) und Linux (x64) liefern. Linux-Auslieferung: eigenständig veröffentlichte Version (`dotnet publish`, linux-x64), optional als Paket für Fedora (RPM/Flatpak) – offen.
 - PDF-Bibliothek: PDFium-basiert (z. B. PDFiumCore) zum Lesen, Rendern und Übernehmen von Seiten samt Formularfeldern. Ob Formularfelder dabei vollständig erhalten bleiben, wird früh mit einem Test (AP10) geprüft; bei Bedarf wird für das Schreiben eine andere Bibliothek mit passender Lizenz gewählt und hier vermerkt.
-- Aktueller Stand: nur Spezifikation, noch kein Code.
+- Gewählte PDF-Bibliothek (Lesen/Rendern): **PDFiumCore 4688.0.0** (NuGet, Wrapper um PDFium, Lizenz **Apache-2.0**; PDFium selbst BSD-3/Apache-2.0 – mit öffentlichem Open-Source-Repo vereinbar). Liefert native Binärdateien für win-x64 und linux-x64 (außerdem win-x86, osx-x64) mit. Umsetzung im Projekt `PdfArranger.Pdf` (`PdfiumLesedienst`); Core bleibt frei von PDF-Bibliotheken. PDFium ist nicht thread-sicher, Zugriffe werden serialisiert. Für das Schreiben (AP10) ist die Bibliothek noch offen.
 
 ## Konventionen
 - Sprache der Oberfläche und der Spezifikation: Deutsch.

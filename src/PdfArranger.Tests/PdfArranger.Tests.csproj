@@ -15,5 +15,6 @@
   <ItemGroup>
     <ProjectReference Include="..\PdfArranger.Core\PdfArranger.Core.csproj" />
     <ProjectReference Include="..\PdfArranger.App\PdfArranger.App.csproj" />
+    <ProjectReference Include="..\PdfArranger.Pdf\PdfArranger.Pdf.csproj" />
   </ItemGroup>
 </Project>
