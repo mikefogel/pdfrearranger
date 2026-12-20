@@ -81,6 +81,32 @@ public sealed partial class SammelspalteViewModel : ObservableObject
             _haupt.KachelKlick(eintrag.Id, modus);
     }
 
+    /// <summary>Verschiebt ein Blatt in die Lücke <paramref name="einfuegeindex"/> (0..Anzahl, vor der Zeile mit diesem Index).</summary>
+    public bool BlattEinfuegen(BlattId id, int einfuegeindex)
+    {
+        var quelle = Eintraege.ToList().FindIndex(e => e.Id == id);
+        if (quelle < 0 || einfuegeindex < 0 || einfuegeindex > Eintraege.Count)
+            return false;
+        var ziel = EinfuegePosition.Zielindex(quelle, einfuegeindex);
+        if (ziel == quelle)
+            return false;
+        _haupt.Sammlung.Verschieben(id, ziel);
+        _haupt.SammlungGeaendert();
+        return true;
+    }
+
+    /// <summary>Tastaturalternative (Alt+Pfeil): Blatt um eine Zeile nach oben (-1) oder unten (+1).</summary>
+    public bool BlattVerschieben(BlattId id, int richtung)
+    {
+        var quelle = Eintraege.ToList().FindIndex(e => e.Id == id);
+        var ziel = quelle + Math.Sign(richtung);
+        if (quelle < 0 || Math.Sign(richtung) == 0 || ziel < 0 || ziel >= Eintraege.Count)
+            return false;
+        _haupt.Sammlung.Verschieben(id, ziel);
+        _haupt.SammlungGeaendert();
+        return true;
+    }
+
     /// <summary>Gleicht die Zeilen mit der Spaltenreihenfolge der Sammlung ab.</summary>
     public void Aktualisieren()
     {

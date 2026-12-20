@@ -63,6 +63,14 @@ public partial class MainWindow : Window
 
     private void DropAktivSetzen(DragEventArgs e, bool aktiv)
     {
+        if (e.Data.Contains(SammelspalteView.ZiehFormat))
+        {
+            // Spalten-interner Drag: weder Datei-Drop noch Drop-Feedback.
+            if (Hauptansicht is { } intern)
+                intern.IstDropAktiv = false;
+            return;
+        }
+
         var dateien = e.Data.Contains(DataFormats.Files);
         e.DragEffects = dateien ? DragDropEffects.Copy : DragDropEffects.None;
         if (Hauptansicht is { } ansicht)
@@ -74,7 +82,7 @@ public partial class MainWindow : Window
         if (Hauptansicht is { } ansicht)
             ansicht.IstDropAktiv = false;
 
-        if (DataContext is not MainWindowViewModel vm)
+        if (DataContext is not MainWindowViewModel vm || e.Data.Contains(SammelspalteView.ZiehFormat))
             return;
         var pfade = DropPfade.Lokale(
             (e.Data.GetFiles() ?? []).Select(item => item.TryGetLocalPath()));

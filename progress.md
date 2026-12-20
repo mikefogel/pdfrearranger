@@ -29,7 +29,7 @@ Spec-Quellen: spec/index.md, laden.md, hauptansicht.md, sammelspalte.md, speiche
 - [x] AP15 Hauptansicht-View: Kachelraster mit Vorschau (asynchron, gecacht), Quelldatei, Seitennummer, Markierungsnummer, Drehungsdarstellung, Zoom. Prüfung: Laden einer Test-PDF zeigt Kacheln; Zoom und Drehung sichtbar. (90-150 Min) – nach AP14, AP7
 - [x] AP16 Markieren per UI: Klick, Shift+Klick, Strg+Klick, Alle markieren, Markierung aufheben, Entf löscht alle markierten, Rechtsklick „Entfernen“ nur das angeklickte; Shift+Klick ohne Anker wirkungslos. Prüfung: manuelle Checkliste gegen hauptansicht.md. (45-90 Min) – nach AP15, AP4, AP6
 - [x] AP17 Sammelspalte-View: Vorschauliste, Markierungsnummer, Drehen-Schaltflächen und Kontextmenü, Löschen. Prüfung: Spalte spiegelt Hauptansicht, Drehung wirkt in beiden. (60-120 Min) – nach AP14, AP5, AP6
-- [ ] AP18 Drag & Drop in der Spalte: Umsortieren mit Einfügemarke, Zustandsänderung über AP5-Logik. Prüfung: Verschieben ändert Reihenfolge und Nummern; manuelle Prüfung. (60-120 Min) – nach AP17
+- [x] AP18 Drag & Drop in der Spalte: Umsortieren mit Einfügemarke, Zustandsänderung über AP5-Logik. Prüfung: Verschieben ändert Reihenfolge und Nummern; manuelle Prüfung. (60-120 Min) – nach AP17
 - [x] AP19 Laden per UI: Dateidialog (Mehrfachauswahl) und Drop von Dateien ins Fenster, Meldungen (Nicht-PDF, Fehlerdatei, übersprungene Leerblätter), laufendes Nachladen. Prüfung: beide Wege laden, Nachladen hängt hinten an, Zustand bleibt. (60-120 Min) – nach AP14, AP11
 - [x] AP20 Speichern per UI: Speichern-Dialog mit Kontrollkästchen (Standard an, gemerkt), Überschreib-Rückfrage, Fehlermeldung. Prüfung: Speichern mit Option an/aus verhält sich wie in speichern.md. (45-90 Min) – nach AP14, AP12, AP13
 
@@ -55,3 +55,5 @@ Summe aller Pakete grob 17-35 Std. Kritische Kette: AP1-AP2-AP4-AP5-AP11-AP14-AP
 
 ## Hinweis zu AP16/AP17
 AP16 und AP17 setzen die Vorgaben aus spec/hauptansicht.md („Bedienung und Rückmeldung“) und spec/sammelspalte.md („Aufbau und Bedienung“) um: Tastatur, Rückfrage ab 5 Blättern beim Löschen, Hinweis bei Shift+Klick ohne Anker, Hauptschaltfläche „Speichern…“, Sammelspalte 320 px.
+
+- [x] AP28 Skalierung anbinden (Regression): `HauptansichtView.axaml.cs` liest `TopLevel.RenderScaling`, ruft `HauptansichtViewModel.SkalierungSetzen` auf (auch bei `ScalingChanged`, DataContext-Wechsel, Abmelden beim Verlassen des Visual Tree); ging bei AP16 verloren. Regressionstest soweit ohne UI möglich. (20-45 Min)

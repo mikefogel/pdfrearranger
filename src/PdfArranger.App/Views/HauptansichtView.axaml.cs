@@ -17,6 +17,23 @@ public partial class HauptansichtView : UserControl
         AddHandler(PointerPressedEvent, KachelGedrueckt, RoutingStrategies.Bubble, handledEventsToo: true);
         AddHandler(KeyDownEvent, TasteGedrueckt);
         AddHandler(GotFocusEvent, FokusErhalten);
+        _skalierung = new SkalierungsAbo(faktor => Ansicht?.SkalierungSetzen(faktor));
+        DataContextChanged += (_, _) => _skalierung.Weiterreichen();
+    }
+
+    private readonly SkalierungsAbo _skalierung;
+
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        if (TopLevel.GetTopLevel(this) is { } topLevel)
+            _skalierung.Anmelden(new TopLevelSkalierung(topLevel));
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        _skalierung.Abmelden();
+        base.OnDetachedFromVisualTree(e);
     }
 
     private HauptansichtViewModel? Ansicht => DataContext as HauptansichtViewModel;

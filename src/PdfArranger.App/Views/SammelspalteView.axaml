@@ -14,6 +14,9 @@
       <Setter Property="CornerRadius" Value="{StaticResource RadiusM}" />
       <Setter Property="Margin" Value="0,4" />
     </Style>
+    <Style Selector="Border.zeile.gezogen">
+      <Setter Property="Opacity" Value="0.6" />
+    </Style>
     <Style Selector="Border.zeile:focus-visible">
       <Setter Property="BorderBrush" Value="{DynamicResource FokusRingBrush}" />
     </Style>
@@ -90,7 +93,7 @@
         </Panel>
       </Border>
       <Panel>
-        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <ScrollViewer x:Name="Scroller" HorizontalScrollBarVisibility="Disabled">
           <ItemsControl x:Name="Liste" ItemsSource="{Binding Eintraege}" Margin="{StaticResource AbstandS}">
             <ItemsControl.ItemTemplate>
               <DataTemplate x:DataType="vm:SammelspaltenEintrag">
@@ -114,11 +117,15 @@
                     </Border.ContextMenu>
                     <Border Classes="karte" Classes.markiert="{Binding Kachel.IstMarkiert}">
                       <Grid ColumnDefinitions="Auto,Auto,*,Auto">
-                        <!-- Platzhalter für den Ziehgriff (AP18) -->
-                        <PathIcon x:Name="Ziehgriff" Grid.Column="0" Data="{StaticResource IconZiehgriff}"
-                                  Width="{StaticResource IconGroesse}" Height="{StaticResource IconGroesse}"
-                                  VerticalAlignment="Center" Margin="0,0,8,0"
-                                  Foreground="{DynamicResource SekundaerTextBrush}" />
+                        <!-- Ziehgriff: Drag & Drop zum Umsortieren (Tastatur: Alt+Pfeil) -->
+                        <Border Classes="ziehgriff" Grid.Column="0" Background="Transparent" Cursor="SizeAll"
+                                VerticalAlignment="Stretch" Margin="0,0,8,0"
+                                ToolTip.Tip="Ziehen zum Umsortieren (Alt+Pfeil hoch/runter)">
+                          <PathIcon x:Name="Ziehgriff" Data="{StaticResource IconZiehgriff}"
+                                    Width="{StaticResource IconGroesse}" Height="{StaticResource IconGroesse}"
+                                    VerticalAlignment="Center" IsHitTestVisible="False"
+                                    Foreground="{DynamicResource SekundaerTextBrush}" />
+                        </Border>
                         <Panel Grid.Column="1" Width="{StaticResource SammelspalteMiniaturBreite}"
                                Height="{StaticResource SammelspalteMiniaturHoehe}" VerticalAlignment="Center"
                                Margin="0,0,8,0">
@@ -174,6 +181,13 @@
             </ItemsControl.ItemTemplate>
           </ItemsControl>
         </ScrollViewer>
+        <!-- Einfügemarke: 2-px-Linie in Akzentfarbe, 8-dp-Kreis am Anfang -->
+        <Canvas x:Name="MarkenEbene" IsHitTestVisible="False" ClipToBounds="True">
+          <Panel x:Name="Einfuegemarke" IsVisible="False" Height="8">
+            <Border Height="2" VerticalAlignment="Center" Background="{DynamicResource AkzentBrush}" />
+            <Ellipse Width="8" Height="8" HorizontalAlignment="Left" Fill="{DynamicResource AkzentBrush}" />
+          </Panel>
+        </Canvas>
         <!-- Leerzustand -->
         <TextBlock IsVisible="{Binding IstLeer}" IsHitTestVisible="False"
                    Text="Noch keine Blätter. PDF laden oder hierher ziehen."

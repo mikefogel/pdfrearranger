@@ -188,4 +188,69 @@ public class SammelspalteViewModelTests
         await a.Spalte.InitialisierenAsync();
         Assert.Equal(410, a.Spalte.Breite);
     }
+
+    [Fact]
+    public void Einfuegen_nach_unten_und_oben_aendert_Reihenfolge()
+    {
+        var a = Erstellen(4);
+        var erstes = a.Spalte.Eintraege[0].Id;
+
+        Assert.True(a.Spalte.BlattEinfuegen(erstes, 3)); // Lücke vor Zeile 3 -> Platz 2
+        Assert.Equal([2, 3, 1, 4], Seiten(a));
+
+        Assert.True(a.Spalte.BlattEinfuegen(a.Spalte.Eintraege[3].Id, 0)); // Seite 4 ganz nach vorn
+        Assert.Equal([4, 2, 3, 1], Seiten(a));
+
+        Assert.True(a.Spalte.BlattEinfuegen(a.Spalte.Eintraege[0].Id, 4)); // ans Ende
+        Assert.Equal([2, 3, 1, 4], Seiten(a));
+    }
+
+    [Fact]
+    public void Einfuegen_an_gleicher_Position_aendert_nichts()
+    {
+        var a = Erstellen(3);
+        var id = a.Spalte.Eintraege[1].Id;
+        Assert.False(a.Spalte.BlattEinfuegen(id, 1));
+        Assert.False(a.Spalte.BlattEinfuegen(id, 2));
+        Assert.False(a.Spalte.BlattEinfuegen(id, 99));
+        Assert.Equal([1, 2, 3], Seiten(a));
+    }
+
+    [Fact]
+    public void Verschieben_markierter_Blaetter_folgt_Nummern_und_Abschnittskoepfe_werden_neu_bestimmt()
+    {
+        var a = Erstellen(4);
+        a.Spalte.EintragAktivieren(a.Spalte.Eintraege[0], KlickModus.Normal); // Seite 1 -> Nr. 1
+        a.Spalte.EintragAktivieren(a.Spalte.Eintraege[3], KlickModus.Strg);   // Seite 4 -> Nr. 2
+        Assert.Equal([1, 4, 2, 3], Seiten(a));
+        Assert.Equal(SammelspalteAbschnitte.ZumSpeichern, a.Spalte.Eintraege[0].AbschnittKopf);
+
+        // Seite 4 (Nr. 2) vor Seite 1: Nummern folgen der Spaltenreihenfolge.
+        a.Spalte.BlattEinfuegen(a.Spalte.Eintraege[1].Id, 0);
+        Assert.Equal([4, 1, 2, 3], Seiten(a));
+        Assert.Equal(1, a.Spalte.Eintraege[0].Kachel.MarkierungsNummer);
+        Assert.Equal(2, a.Spalte.Eintraege[1].Kachel.MarkierungsNummer);
+
+        // Markiertes Blatt hinter ein unmarkiertes: verstreut -> keine Köpfe.
+        a.Spalte.BlattEinfuegen(a.Spalte.Eintraege[0].Id, 3);
+        Assert.Equal([1, 2, 4, 3], Seiten(a));
+        Assert.All(a.Spalte.Eintraege, e => Assert.Null(e.AbschnittKopf));
+        Assert.Equal("2 von 4 markiert", a.Spalte.ZaehlerText);
+    }
+
+    [Fact]
+    public void Tastatur_Verschieben_um_eine_Zeile_mit_Grenzen()
+    {
+        var a = Erstellen(3);
+        var id = a.Spalte.Eintraege[1].Id;
+
+        Assert.True(a.Spalte.BlattVerschieben(id, -1));
+        Assert.Equal([2, 1, 3], Seiten(a));
+        Assert.False(a.Spalte.BlattVerschieben(id, -1)); // schon oben
+        Assert.True(a.Spalte.BlattVerschieben(id, 1));
+        Assert.True(a.Spalte.BlattVerschieben(id, 1));
+        Assert.Equal([1, 3, 2], Seiten(a));
+        Assert.False(a.Spalte.BlattVerschieben(id, 1)); // schon unten
+        Assert.Equal(id, a.Spalte.Eintraege[2].Id);
+    }
 }
