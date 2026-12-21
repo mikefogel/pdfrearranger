@@ -114,4 +114,4 @@ The behaviour is specified (in German) in [spec/](spec/), starting with [spec/in
 
 ## License
 
-Not yet chosen. Until a license file is added to this repository, all rights are reserved by the author.
+Released under the [MIT License](LICENSE). The libraries listed above keep their own licenses.
