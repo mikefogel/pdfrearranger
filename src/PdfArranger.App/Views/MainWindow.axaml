@@ -5,6 +5,7 @@
         x:Class="PdfArranger.App.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Title="{Binding Titel}"
+        Icon="/Assets/icon.ico"
         Width="1132" Height="700" MinWidth="720" MinHeight="480"
         Background="{DynamicResource FlaecheBrush}"
         DragDrop.AllowDrop="True">

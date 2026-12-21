@@ -52,6 +52,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           mkdir -p artifacts
+          cp packaging/linux/pdf-arranger.desktop packaging/linux/pdf-arranger.png packaging/linux/pdf-arranger.svg publish/PdfArranger/
           tar -C publish -czf artifacts/pdf-arranger-${{ matrix.rid }}.tar.gz PdfArranger
 
       - uses: actions/upload-artifact@v4
