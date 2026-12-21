@@ -67,3 +67,6 @@ AP16 und AP17 setzen die Vorgaben aus spec/hauptansicht.md („Bedienung und Rü
 - [x] AP32 Test-Warnungen xUnit1031 in HauptansichtViewModelTests beheben (async/await). (15-30 Min)
 - [x] AP33 Abschnittskopf „Weitere Blätter“ nur zusammen mit „Zum Speichern“ anzeigen; Spec-Satz in sammelspalte.md. (15-30 Min)
 - [x] AP34 Herkunftsnachweise (GitHub Artifact Attestations) in release.yml; README-Hinweis zur Prüfung mit `gh attestation verify`. (20-40 Min)
+
+## Phase K – Umbenennung
+- [x] AP35 Umbenennung in „PDF ReArranger“ (der Name „PDF Arranger“ gehört dem Original): Fenstertitel, Menü/Dialogtexte, README, spec/*.md, Icon-Beschreibungen, `.desktop` (Name/Exec/Icon-Dateinamen), Release-Artefakte (`pdf-rearranger-<rid>.zip/.tar.gz`), `AssemblyName` der Exe (`PdfReArranger`), Produzent-Metadatum der gespeicherten PDFs, CI-/Release-Texte; interne Namespaces/Projektnamen (`PdfArranger.*`) bleiben vorerst; Screenshots neu aufnehmen (Titelleiste). Prüfung: Build/Tests grün, App-Fenster heißt „PDF ReArranger“, keine Reste von „PDF-Arranger“/„PDF Arranger“ außer dem Hinweis auf das Original. (60-120 Min)

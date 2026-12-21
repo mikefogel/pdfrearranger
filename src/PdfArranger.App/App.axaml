@@ -5,12 +5,12 @@
   <Application.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
-        <ResourceInclude Source="avares://PdfArranger.App/Styles/Theme.axaml" />
+        <ResourceInclude Source="avares://PdfReArranger/Styles/Theme.axaml" />
       </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
   </Application.Resources>
   <Application.Styles>
     <FluentTheme />
-    <StyleInclude Source="avares://PdfArranger.App/Styles/Stile.axaml" />
+    <StyleInclude Source="avares://PdfReArranger/Styles/Stile.axaml" />
   </Application.Styles>
 </Application>

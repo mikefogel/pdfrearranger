@@ -42,7 +42,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
         };
     }
 
-    public string Titel => "PDF-Arranger";
+    public string Titel => "PDF ReArranger";
 
     public Sammlung Sammlung { get; }
 

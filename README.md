@@ -1,14 +1,16 @@
 <p align="center">
-  <img src="assets/icon-256.png" alt="PDF Arranger icon" width="128" height="128">
+  <img src="assets/icon-256.png" alt="PDF ReArranger icon" width="128" height="128">
 </p>
 
-<h1 align="center">PDF Arranger</h1>
+<h1 align="center">PDF ReArranger</h1>
 
 <p align="center">
   <a href="https://github.com/mikefogel/pdfrearranger/actions/workflows/ci.yml"><img src="https://github.com/mikefogel/pdfrearranger/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 </p>
 
 A desktop tool for Windows and Linux (Fedora), written in C# with [Avalonia UI](https://avaloniaui.net/) and inspired by [PDF Arranger](https://github.com/pdfarranger/pdfarranger): load PDF files, see every page as a thumbnail, mark pages, arrange and rotate them, and save them as a new PDF.
+
+PDF ReArranger is an independent project and is not affiliated with or endorsed by the original PDF Arranger.
 
 > The user interface is currently in German. The specification in [spec/](spec/) is written in German as well.
 
@@ -55,8 +57,8 @@ Mouse: click, `Shift`+click and `Ctrl`+click mark pages; right-click on a page o
 
 **There is no published release yet.** Release packages are built by the GitHub Actions workflow [`release.yml`](.github/workflows/release.yml) when a tag matching `v*` is pushed. Once a release exists it will be available on the [Releases page](https://github.com/mikefogel/pdfrearranger/releases) as:
 
-- `pdf-arranger-win-x64.zip` (Windows)
-- `pdf-arranger-linux-x64.tar.gz` (Linux)
+- `pdf-rearranger-win-x64.zip` (Windows)
+- `pdf-rearranger-linux-x64.tar.gz` (Linux)
 
 Both are self-contained (no .NET installation needed) and come with a `SHA256SUMS.txt`. The release packages themselves have **not been tested yet**.
 
@@ -65,16 +67,16 @@ Both are self-contained (no .NET installation needed) and come with a `SHA256SUM
 Release packages are built only by the GitHub Actions pipeline and carry a [build provenance attestation](https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations/using-artifact-attestations-to-establish-provenance-for-builds). It proves that a file was built from this repository by the `Release` workflow. Check a downloaded file with the [GitHub CLI](https://cli.github.com/):
 
 ```
-gh attestation verify pdf-arranger-win-x64.zip --repo mikefogel/pdfrearranger
+gh attestation verify pdf-rearranger-win-x64.zip --repo mikefogel/pdfrearranger
 ```
 
 The packages are **not code-signed** (no Windows Authenticode certificate), so Windows SmartScreen may warn about the unsigned executable.
 
 ### Linux notes
 
-- Unpack the archive and make the binary executable: `chmod +x PdfArranger/PdfArranger.App`.
-- Start it with `./PdfArranger/PdfArranger.App [file.pdf ...]`.
-- The archive contains `pdf-arranger.desktop` and the icon (`pdf-arranger.png` / `.svg`). To get a menu entry, copy the `.desktop` file to `~/.local/share/applications/` and the icon to `~/.local/share/icons/`, and adjust the `Exec=` line to the full path of the binary.
+- Unpack the archive and make the binary executable: `chmod +x PdfReArranger/PdfReArranger`.
+- Start it with `./PdfReArranger/PdfReArranger [file.pdf ...]`.
+- The archive contains `pdf-rearranger.desktop` and the icon (`pdf-rearranger.png` / `.svg`). To get a menu entry, copy the `.desktop` file to `~/.local/share/applications/` and the icon to `~/.local/share/icons/`, and adjust the `Exec=` line to the full path of the binary.
 - The program has **not yet been tested on Fedora**; only the CI builds and tests on Ubuntu.
 
 ## Build from source

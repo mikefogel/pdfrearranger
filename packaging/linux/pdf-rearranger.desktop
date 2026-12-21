@@ -1,11 +1,11 @@
 [Desktop Entry]
 Type=Application
-Name=PDF Arranger
-GenericName=PDF Page Arranger
+Name=PDF ReArranger
+GenericName=PDF Page ReArranger
 Comment=Reorder, rotate, delete and merge PDF pages
-Exec=PdfArranger.App %f
-Icon=pdf-arranger
+Exec=PdfReArranger %f
+Icon=pdf-rearranger
 Terminal=false
 Categories=Office;Utility;
 MimeType=application/pdf;
-StartupWMClass=PdfArranger.App
+StartupWMClass=PdfReArranger

@@ -11,7 +11,7 @@ namespace PdfArranger.Pdf;
 /// </summary>
 public sealed class PdfSharpSchreibdienst : IPdfSchreibdienst
 {
-    public const string Produzent = "PDF-Arranger";
+    public const string Produzent = "PDF ReArranger";
 
     private readonly TimeProvider _zeit;
 

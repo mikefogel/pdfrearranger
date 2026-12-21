@@ -44,21 +44,21 @@ jobs:
         run: >
           dotnet publish src/PdfArranger.App -c Release -r ${{ matrix.rid }} --self-contained true
           -p:Version=${{ env.VERSION }} -p:DebugType=none -p:DebugSymbols=false
-          -o publish/PdfArranger
+          -o publish/PdfReArranger
 
       - name: Package (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force artifacts | Out-Null
-          Compress-Archive -Path publish/PdfArranger -DestinationPath artifacts/pdf-arranger-${{ matrix.rid }}.zip
+          Compress-Archive -Path publish/PdfReArranger -DestinationPath artifacts/pdf-rearranger-${{ matrix.rid }}.zip
 
       - name: Package (Linux)
         if: runner.os == 'Linux'
         run: |
           mkdir -p artifacts
-          cp packaging/linux/pdf-arranger.desktop packaging/linux/pdf-arranger.png packaging/linux/pdf-arranger.svg publish/PdfArranger/
-          tar -C publish -czf artifacts/pdf-arranger-${{ matrix.rid }}.tar.gz PdfArranger
+          cp packaging/linux/pdf-rearranger.desktop packaging/linux/pdf-rearranger.png packaging/linux/pdf-rearranger.svg publish/PdfReArranger/
+          tar -C publish -czf artifacts/pdf-rearranger-${{ matrix.rid }}.tar.gz PdfReArranger
 
       - name: Attest build provenance
         uses: actions/attest-build-provenance@v2
@@ -67,7 +67,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: pdf-arranger-${{ matrix.rid }}
+          name: pdf-rearranger-${{ matrix.rid }}
           path: artifacts/*
           if-no-files-found: error
 
@@ -90,5 +90,5 @@ jobs:
         run: >
           gh release create "${{ github.ref_name }}" dist/*
           --repo "${{ github.repository }}"
-          --title "PDF Arranger ${{ github.ref_name }}"
+          --title "PDF ReArranger ${{ github.ref_name }}"
           --generate-notes
