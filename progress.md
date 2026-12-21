@@ -1,4 +1,12 @@
-# Fortschritt: PDF-Arranger Umsetzung (C# / Avalonia)
+# Fortschritt: PDF ReArranger Umsetzung (C# / Avalonia)
+
+## Stand (zuletzt geprüft nach Release v0.1.0)
+Umgesetzt und committet: AP1–AP8, AP10–AP20, AP25–AP35. Release v0.1.0 (Pre-Release) ist veröffentlicht, Windows-Paket startet, Herkunftsnachweise geprüft, CI (Windows + Ubuntu) grün, 286 Tests.
+**Offen, braucht den Nutzer** (deshalb bleibt diese Datei bestehen, siehe Regel „progress.md erst löschen, wenn alles erledigt“):
+- AP9 Schwellenkalibrierung: echte Scans mit Rauschen vom Nutzer.
+- AP21 Ende-zu-Ende-Abnahme mit echten PDFs (Markieren, Sammelspalte, Speichern, Dialoge wurden nie von Hand bedient).
+- AP23/AP24 Fedora: Linux-Paket auf dem Fedora-Rechner testen; Paketform (RPM/Flatpak) entscheiden.
+- AP22 Aufräumen: Rest nach AP21 (diese Datei löschen).
 
 Schichten (lose gekoppelt, Abhängigkeit nur nach unten): Modell (reine Datentypen) <- Dienste (Interfaces + Implementierungen, ohne UI-Bezug) <- ViewModels <- Views (Avalonia). Zusammenbau per Dependency Injection. Zeiten sind Schätzungen (Spannen), Stand vor Beginn.
 Spec-Quellen: spec/index.md, laden.md, hauptansicht.md, sammelspalte.md, speichern.md.
@@ -36,10 +44,16 @@ Spec-Quellen: spec/index.md, laden.md, hauptansicht.md, sammelspalte.md, speiche
 ## Phase F – Abschluss
 - [ ] AP21 Ende-zu-Ende-Abnahme: Durchlauf aller Spec-Abschnitte mit echten PDFs (inkl. Scans mit Rauschen, Formular-PDF, große Datei); Abweichungen als Pakete nachtragen; Spezifikation bei Verhaltensänderungen im selben Schritt anpassen. Prüfung: Checkliste je Spec-Satz abgehakt. (60-120 Min) – nach allen
 - [ ] AP22 Aufräumen: README-Kurzhinweis zum Bauen, progress.md löschen (erst nach Freigabe, wenn alles gebaut und getestet). (15-30 Min) – nach AP21
+  - Erledigt: README mit Bauanleitung (AP31); Repo geprüft: nur gewollte Dateien versioniert, keine bin/obj-Ordner, 0 Build-Warnungen; Test-Warnungen behoben (AP32); temporäre Testdateien im Scratchpad entfernt.
+  - Offen: `progress.md` löschen, sobald AP9, AP21, AP23 und AP24 abgeschlossen sind und der Nutzer es freigibt.
 
 ## Phase G – Linux (Fedora)
 - [ ] AP23 Plattformunabhängigkeit: keine Windows-spezifischen APIs, Pfade/Einstellungsordner plattformneutral, native PDF-Binärdateien für win-x64 und linux-x64. Prüfung: Build und Tests laufen unter Windows und Fedora. (60-120 Min) – laufend, spätestens nach AP7/AP13
+  - Geprüft: Produktionscode ohne Windows-APIs (Suche nach DllImport/Registry/System.Windows/OperatingSystem leer); Einstellungen über `Environment.SpecialFolder.ApplicationData`; `libpdfium.so` und `pdfium.dll` liegen in den Paketen; Build und 286 Tests laufen auf Windows UND Ubuntu (CI) grün.
+  - Offen: Lauf auf Fedora selbst (anderes Dateidialog-/Wayland-Verhalten, Schriften, Drag & Drop).
 - [ ] AP24 Linux-Abnahme und Auslieferung: `dotnet publish -r linux-x64`, Start unter Fedora (Drag & Drop, Dateidialog, Rendering prüfen); Paketform (RPM/Flatpak) mit Nutzer klären. Prüfung: App läuft auf Fedora. (60-120 Min) – nach AP20
+  - Erledigt: `pdf-rearranger-linux-x64.tar.gz` wird in der Pipeline gebaut und mit Herkunftsnachweis veröffentlicht (v0.1.0); Windows-Paket entpackt und gestartet (Fenster, Icon).
+  - Offen: Start auf Fedora; Entscheidung RPM/Flatpak; `.desktop`-`Exec=`-Pfad im Paket.
 
 ## Zeit (Schätzung)
 Summe aller Pakete grob 17-35 Std. Kritische Kette: AP1-AP2-AP4-AP5-AP11-AP14-AP15-AP17-AP18-AP21 etwa 11-22 Std. Parallel möglich: Phase B (AP4-AP6) mit Phase C (AP7-AP10); AP13 jederzeit nach AP3; AP19/AP20 nach AP14 parallel.
@@ -52,9 +66,6 @@ Summe aller Pakete grob 17-35 Std. Kritische Kette: AP1-AP2-AP4-AP5-AP11-AP14-AP
 - [x] AP25 GUI-Grundlagen: Styles/Theme.axaml (Hell/Dunkel, Farben, Abstände 4/8/16/24, Schriften 12/14/20, Radien), Mindest-/Startgröße, Menü-Kürzel und Zugriffstasten, Splitter 8 px, Statuszeile (Symbol+Text, Zähler rechts, Live-Region), Zoom-Leiste (+/− 44 dp, Tooltip), Kachel-Feinschliff (Abstände, Beschriftung 12, Tooltip, Fokus/Hover, Vorschau-Platzhalter und Fehlerdarstellung, Plakette oben links, HighQuality-Interpolation), Dialoge (Abbrechen links, OK/Überschreiben hervorgehoben, Fokus, Beschriftungen), Leerzustand und Drop-Feedback in der Hauptansicht. Prüfung: App startet, Hell/Dunkel sichtbar korrekt, Tests grün. (120-240 Min) – vor AP16/AP17
 - [x] AP26 DropPfade: file://-URIs mit Prozent-Kodierung (Linux/Wayland) verarbeiten, Test. (20-45 Min) – parallel zu AP25
 - [x] AP27 Vorschauschärfe auf HiDPI: RenderScaling bei Zielbreite der Vorschau berücksichtigen. (30-60 Min) – nach AP25
-
-## Hinweis zu AP16/AP17
-AP16 und AP17 setzen die Vorgaben aus spec/hauptansicht.md („Bedienung und Rückmeldung“) und spec/sammelspalte.md („Aufbau und Bedienung“) um: Tastatur, Rückfrage ab 5 Blättern beim Löschen, Hinweis bei Shift+Klick ohne Anker, Hauptschaltfläche „Speichern…“, Sammelspalte 320 px.
 
 - [x] AP28 Skalierung anbinden (Regression): `HauptansichtView.axaml.cs` liest `TopLevel.RenderScaling`, ruft `HauptansichtViewModel.SkalierungSetzen` auf (auch bei `ScalingChanged`, DataContext-Wechsel, Abmelden beim Verlassen des Visual Tree); ging bei AP16 verloren. Regressionstest soweit ohne UI möglich. (20-45 Min)
 
