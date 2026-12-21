@@ -56,14 +56,14 @@ public class HauptansichtViewModelTests
     }
 
     [Fact]
-    public void Fehlerhafte_Vorschau_wird_markiert_statt_zu_werfen()
+    public async Task Fehlerhafte_Vorschau_wird_markiert_statt_zu_werfen()
     {
         var lese = new FakePdfLesedienst().MitFehler("a.pdf", PdfFehlerGrund.Defekt);
         var (vm, sammlung, _) = Erstellen(lese);
         sammlung.Hinzufuegen(Neu(1));
         vm.Aktualisieren();
 
-        vm.Kacheln[0].VorschauAufgabe.Wait();
+        await vm.Kacheln[0].VorschauAufgabe;
 
         Assert.True(vm.Kacheln[0].VorschauFehlgeschlagen);
     }
@@ -126,15 +126,15 @@ public class HauptansichtViewModelTests
     }
 
     [Fact]
-    public void Ungeaenderte_Kacheln_werden_nicht_erneut_gerendert()
+    public async Task Ungeaenderte_Kacheln_werden_nicht_erneut_gerendert()
     {
         var lese = new ZaehlenderLesedienst();
         var (vm, sammlung, _) = Erstellen(lese);
         sammlung.Hinzufuegen(Neu(1));
         vm.Aktualisieren();
-        vm.Kacheln[0].VorschauAufgabe.Wait();
+        await vm.Kacheln[0].VorschauAufgabe;
         vm.Aktualisieren();
-        vm.Kacheln[0].VorschauAufgabe.Wait();
+        await vm.Kacheln[0].VorschauAufgabe;
 
         Assert.Equal(1, lese.Aufrufe);
     }

@@ -60,6 +60,16 @@ Mouse: click, `Shift`+click and `Ctrl`+click mark pages; right-click on a page o
 
 Both are self-contained (no .NET installation needed) and come with a `SHA256SUMS.txt`. The release packages themselves have **not been tested yet**.
 
+### Verifying a download
+
+Release packages are built only by the GitHub Actions pipeline and carry a [build provenance attestation](https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations/using-artifact-attestations-to-establish-provenance-for-builds). It proves that a file was built from this repository by the `Release` workflow. Check a downloaded file with the [GitHub CLI](https://cli.github.com/):
+
+```
+gh attestation verify pdf-arranger-win-x64.zip --repo mikefogel/pdfrearranger
+```
+
+The packages are **not code-signed** (no Windows Authenticode certificate), so Windows SmartScreen may warn about the unsigned executable.
+
 ### Linux notes
 
 - Unpack the archive and make the binary executable: `chmod +x PdfArranger/PdfArranger.App`.

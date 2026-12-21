@@ -62,3 +62,8 @@ AP16 und AP17 setzen die Vorgaben aus spec/hauptansicht.md („Bedienung und Rü
 - [x] AP29 App-Icon: Entwurf als SVG (Quelle in `assets/`), daraus PNG-Größen und `.ico` (16–256 px); Fenster-Icon (Avalonia `Icon`), `ApplicationIcon` im App-Projekt (Windows-Exe), Linux: `.desktop`-Datei und PNG/SVG im Release-Paket (tar.gz), CI `release.yml` entsprechend ergänzen; Icon auch im README nutzbar. Prüfung: Fenster zeigt Icon, Exe hat Icon, Dateien im Paket. (60-120 Min)
 - [x] AP30 Kommandozeile: als Argumente übergebene PDF-Dateien werden beim Start geladen (wie Menü/Drop; „Öffnen mit“, Skripte, Screenshots); Spezifikation in laden.md ergänzt. Prüfung: Test für Argument-Auswertung, Start mit Argument lädt Blätter. (30-60 Min)
 - [x] AP31 README und Screenshots: README.md auf GitHub aktualisieren (Icon/Logo, Screenshots hell/dunkel mit geladenen Beispiel-PDFs, Funktionen, Bedienung/Tastenkürzel, Download/Release, Build aus Quellen für Windows und Fedora, Lizenzen der Bibliotheken, Projektstatus); Screenshots in `docs/` ohne simulierte Tastatur-/Mauseingaben (Start mit Kommandozeilen-Argument aus AP30, Fenster-Aufnahme). (60-120 Min) – nach AP29, AP30
+
+## Phase J – Politur
+- [x] AP32 Test-Warnungen xUnit1031 in HauptansichtViewModelTests beheben (async/await). (15-30 Min)
+- [x] AP33 Abschnittskopf „Weitere Blätter“ nur zusammen mit „Zum Speichern“ anzeigen; Spec-Satz in sammelspalte.md. (15-30 Min)
+- [x] AP34 Herkunftsnachweise (GitHub Artifact Attestations) in release.yml; README-Hinweis zur Prüfung mit `gh attestation verify`. (20-40 Min)

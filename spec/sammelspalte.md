@@ -26,7 +26,7 @@
 - Startbreite **320 px** (Mindestbreite 240 px, per Trenner einstellbar, Breite wird gemerkt).
 - Kopf: Titel „Sammelspalte“ und Zähler „M von N markiert“.
 - Zeilen: Miniatur (Seitenverhältnis erhalten, Drehung sichtbar), Nummernplakette, Dateiname und „S. n“, Drehschaltflächen links/rechts; Zeilenhöhe mindestens 72 dp.
-- Markierter Block oben ist durch Abschnittsköpfe „Zum Speichern“ und „Weitere Blätter“ getrennt.
+- Markierter Block oben ist durch Abschnittsköpfe „Zum Speichern“ und „Weitere Blätter“ getrennt; Köpfe erscheinen nur, wenn die markierten Blätter einen Block am Anfang bilden UND unmarkierte folgen.
 - Ziehgriff links; die Einfügemarke ist eine Linie in Akzentfarbe. Tastaturalternative: Alt+Pfeil hoch/runter verschiebt das fokussierte Blatt.
 - Unten steht die Hauptschaltfläche **„Speichern…“** (volle Breite), die dasselbe tut wie Menü „Datei → Markierte Blätter speichern…“; ohne Markierung deaktiviert mit Tooltip „Zuerst Blätter markieren“.
 - Ohne Blätter: Hinweis „Noch keine Blätter. PDF laden oder hierher ziehen.“

@@ -82,8 +82,7 @@ public class SammelspalteViewModelTests
     public void Abschnittskoepfe_nur_fuer_nicht_leere_Abschnitte()
     {
         var a = Erstellen(3);
-        Assert.Equal(SammelspalteAbschnitte.WeitereBlaetter, a.Spalte.Eintraege[0].AbschnittKopf);
-        Assert.Null(a.Spalte.Eintraege[1].AbschnittKopf);
+        Assert.All(a.Spalte.Eintraege, e => Assert.Null(e.AbschnittKopf));
 
         a.Spalte.EintragAktivieren(a.Spalte.Eintraege[1], KlickModus.Normal);
 
@@ -92,8 +91,7 @@ public class SammelspalteViewModelTests
         Assert.Null(a.Spalte.Eintraege[2].AbschnittKopf);
 
         a.Haupt.AlleMarkierenCommand.Execute(null);
-        Assert.Equal(SammelspalteAbschnitte.ZumSpeichern, a.Spalte.Eintraege[0].AbschnittKopf);
-        Assert.All(a.Spalte.Eintraege.Skip(1), e => Assert.Null(e.AbschnittKopf));
+        Assert.All(a.Spalte.Eintraege, e => Assert.Null(e.AbschnittKopf));
     }
 
     [Fact]
@@ -103,8 +101,8 @@ public class SammelspalteViewModelTests
         Assert.Empty(SammelspalteAbschnitte.Koepfe([]));
         Assert.Equal([SammelspalteAbschnitte.ZumSpeichern, null, SammelspalteAbschnitte.WeitereBlaetter],
             SammelspalteAbschnitte.Koepfe([true, true, false]));
-        Assert.Equal([SammelspalteAbschnitte.ZumSpeichern, null], SammelspalteAbschnitte.Koepfe([true, true]));
-        Assert.Equal([SammelspalteAbschnitte.WeitereBlaetter, null], SammelspalteAbschnitte.Koepfe([false, false]));
+        Assert.All(SammelspalteAbschnitte.Koepfe([true, true]), Assert.Null);
+        Assert.All(SammelspalteAbschnitte.Koepfe([false, false]), Assert.Null);
     }
 
     [Fact]

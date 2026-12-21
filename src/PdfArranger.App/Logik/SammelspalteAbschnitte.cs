@@ -9,7 +9,7 @@ public static class SammelspalteAbschnitte
 
     /// <summary>
     /// Liefert je Zeile den Abschnittskopf, der über ihr steht (sonst null). Köpfe gibt es nur, wenn die markierten
-    /// Blätter einen zusammenhängenden Block am Anfang bilden; ein Kopf erscheint nur für einen nicht leeren Abschnitt.
+    /// Blätter einen zusammenhängenden Block am Anfang bilden und unmarkierte Blätter folgen.
     /// </summary>
     public static IReadOnlyList<string?> Koepfe(IReadOnlyList<bool> markiert)
     {
@@ -25,10 +25,11 @@ public static class SammelspalteAbschnitte
             if (markiert[i])
                 return koepfe; // verstreut: keine Köpfe
 
-        if (blockLaenge > 0)
-            koepfe[0] = ZumSpeichern;
-        if (blockLaenge < markiert.Count)
-            koepfe[blockLaenge] = WeitereBlaetter;
+        if (blockLaenge == 0 || blockLaenge == markiert.Count)
+            return koepfe; // nur ein Abschnitt: keine Köpfe
+
+        koepfe[0] = ZumSpeichern;
+        koepfe[blockLaenge] = WeitereBlaetter;
         return koepfe;
     }
 }

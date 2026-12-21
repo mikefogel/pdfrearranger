@@ -12,6 +12,11 @@ permissions:
 
 jobs:
   build:
+    # id-token + attestations: needed for the build provenance attestation below
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
     strategy:
       fail-fast: false
       matrix:
@@ -54,6 +59,11 @@ jobs:
           mkdir -p artifacts
           cp packaging/linux/pdf-arranger.desktop packaging/linux/pdf-arranger.png packaging/linux/pdf-arranger.svg publish/PdfArranger/
           tar -C publish -czf artifacts/pdf-arranger-${{ matrix.rid }}.tar.gz PdfArranger
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: artifacts/*
 
       - uses: actions/upload-artifact@v4
         with:
