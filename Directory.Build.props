@@ -4,5 +4,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
+    <!-- Default version for local builds; the release pipeline overrides it from the git tag. -->
+    <Version>0.1.0</Version>
   </PropertyGroup>
 </Project>
