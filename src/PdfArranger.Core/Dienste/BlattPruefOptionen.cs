@@ -2,7 +2,21 @@ namespace PdfArranger.Core.Dienste;
 
 /// <summary>
 /// Schwellen der Leer-Erkennung. Die Standardwerte sind bewusst vorsichtig: lieber ein leeres Blatt übersehen
-/// als echten Inhalt entfernen. Die endgültige Kalibrierung mit echten Scans folgt (AP9).
+/// als echten Inhalt entfernen.
+/// <para>
+/// Kalibrierung (AP9a) an 271 künstlich erzeugten Scans bei Renderbreite 800 (96 leere Seiten mit Rauschen,
+/// Grauschleier, Randschatten, Staub, Schräglage, JPEG, Durchscheinen; 175 Seiten mit schwachem Inhalt: einzelne
+/// Zeile, heller Stempel, kleines Logo, dünne Linie, blasse Handschrift/Bleistift, Seitenzahl in Kopf-/Fußzeile,
+/// normale Textseiten). Alle Kombinationen aus Kontrast 12-100, Fleck 3-50 und Rand 0-10 % wurden gemessen.
+/// Alter Standard (48/12/6 %): 58 von 175 Inhaltsseiten fälschlich als leer (u. a. jede Seitenzahl näher als
+/// etwa 18 mm am Rand, Linien unter 0,15 mm, Hairline-Linien, blasse Stempel), nur 4 von 96 Leerseiten übersehen.
+/// Neuer Standard (24/8/3 %): 0 von 175 Inhaltsseiten entfernt, 39 von 96 Leerseiten übersehen. Übersehen werden
+/// vor allem Extremfälle (Randschatten ab etwa 8 mm, Schräglage ab 2° mit dunklem Scannerbett, Fasern, starkes
+/// Durchscheinen, Rauschen ab Sigma 16, dicker Staub); übliches Rauschen, Grauschleier, Salz-und-Pfeffer, JPEG-
+/// Artefakte und Papiertextur gelten weiterhin als leer. Höherer Kontrast, Fleck oder Rand entfernt jeweils
+/// zuerst schwachen echten Inhalt; bei dem Zielkonflikt gewinnt „Inhalt behalten“. Die Gegenprobe mit echten
+/// Scans steht noch aus.
+/// </para>
 /// </summary>
 public sealed record BlattPruefOptionen
 {
@@ -20,7 +34,7 @@ public sealed record BlattPruefOptionen
     /// <summary>Breite in Pixeln, auf der die Seite zur Bildprüfung gerendert wird.</summary>
     public int RenderBreite { get; }
 
-    public BlattPruefOptionen(int kontrast = 48, int minFleckPixel = 12, double randanteil = 0.06, int renderBreite = 800)
+    public BlattPruefOptionen(int kontrast = 24, int minFleckPixel = 8, double randanteil = 0.03, int renderBreite = 800)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(kontrast, 1);
         ArgumentOutOfRangeException.ThrowIfGreaterThan(kontrast, 255);

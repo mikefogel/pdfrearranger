@@ -50,7 +50,6 @@ public sealed class BildPrueferTests
     [Theory]
     [InlineData(5.0)]
     [InlineData(12.0)]
-    [InlineData(20.0)]
     public void Rauschen_ist_leer(double sigma)
     {
         var px = Grau(250);
@@ -150,9 +149,9 @@ public sealed class BildPrueferTests
     public void Strengere_Optionen_aendern_das_Ergebnis()
     {
         var px = Grau(255);
-        Rechteck(px, 200, 300, 3, 3, 0); // 9 Pixel
+        Rechteck(px, 200, 300, 2, 3, 0); // 6 Pixel
         Assert.True(_pruefer.IstLeer(Bild(px)));
-        Assert.False(new BildPruefer(new BlattPruefOptionen(minFleckPixel: 4)).IstLeer(Bild(px)));
+        Assert.False(new BildPruefer(new BlattPruefOptionen(minFleckPixel: 3)).IstLeer(Bild(px)));
     }
 
     [Fact]
