@@ -74,9 +74,8 @@ The packages are **not code-signed** (no Windows Authenticode certificate), so W
 
 ### Linux notes
 
-- Unpack the archive and make the binary executable: `chmod +x PdfReArranger/PdfReArranger`.
-- Start it with `./PdfReArranger/PdfReArranger [file.pdf ...]`.
-- The archive contains `pdf-rearranger.desktop` and the icon (`pdf-rearranger.png` / `.svg`). To get a menu entry, copy the `.desktop` file to `~/.local/share/applications/` and the icon to `~/.local/share/icons/`, and adjust the `Exec=` line to the full path of the binary.
+- Unpack the archive and run `./PdfReArranger/install.sh` for a per-user installation (no root needed): it copies the program to `~/.local/share/pdf-rearranger`, creates a menu entry with the correct `Exec=` path, installs the icon and links `PdfReArranger` into `~/.local/bin`. `./PdfReArranger/install.sh --uninstall` removes everything again.
+- Without installing: `chmod +x PdfReArranger/PdfReArranger` and start `./PdfReArranger/PdfReArranger [file.pdf ...]`.
 - The program has **not yet been tested on Fedora**; only the CI builds and tests on Ubuntu.
 
 ## Build from source

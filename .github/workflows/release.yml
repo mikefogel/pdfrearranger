@@ -57,7 +57,8 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           mkdir -p artifacts
-          cp packaging/linux/pdf-rearranger.desktop packaging/linux/pdf-rearranger.png packaging/linux/pdf-rearranger.svg publish/PdfReArranger/
+          cp packaging/linux/pdf-rearranger.desktop packaging/linux/pdf-rearranger.png packaging/linux/pdf-rearranger.svg packaging/linux/install.sh publish/PdfReArranger/
+          chmod +x publish/PdfReArranger/install.sh publish/PdfReArranger/PdfReArranger
           tar -C publish -czf artifacts/pdf-rearranger-${{ matrix.rid }}.tar.gz PdfReArranger
 
       - name: Attest build provenance
