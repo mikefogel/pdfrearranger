@@ -38,6 +38,12 @@ public sealed class Speicherdienst(
         if (auswahl is null)
             return new SpeicherErgebnis(SpeicherStatus.Abgebrochen);
 
+        if (IstGeladeneQuelle(sammlung, auswahl.Zieldatei))
+        {
+            _meldungen.FehlerMelden("Die Datei ist eine geladene Quelle und wird nicht überschrieben. Bitte anderen Namen wählen.");
+            return new SpeicherErgebnis(SpeicherStatus.Fehlgeschlagen);
+        }
+
         await _einstellungen.SpeichernAsync(aktuell with { GespeicherteEntfernen = auswahl.GespeicherteEntfernen }, ct);
 
         if (_dateiExistiert(auswahl.Zieldatei) && !await _meldungen.UeberschreibenBestaetigenAsync(auswahl.Zieldatei, ct))
@@ -63,5 +69,12 @@ public sealed class Speicherdienst(
 
         _meldungen.Informieren(blaetter.Count == 1 ? "1 Blatt gespeichert" : $"{blaetter.Count} Blätter gespeichert");
         return new SpeicherErgebnis(SpeicherStatus.Gespeichert, auswahl.Zieldatei, blaetter.Count, auswahl.GespeicherteEntfernen);
+    }
+
+    private static bool IstGeladeneQuelle(Sammlung sammlung, string zieldatei)
+    {
+        var vergleich = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        var ziel = Path.GetFullPath(zieldatei);
+        return sammlung.Blaetter.Any(b => string.Equals(Path.GetFullPath(b.Quelldatei), ziel, vergleich));
     }
 }

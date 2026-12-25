@@ -5,7 +5,7 @@
 - Gespeichert werden alle **markierten** Blätter in der **Reihenfolge der Sammelspalte** (ohne Umsortieren = Reihenfolge des Markierens).
 - Drehungen aus der Sammelspalte werden übernommen.
 - Ohne Markierung ist Speichern nicht möglich (Menüpunkt deaktiviert).
-- Vorhandene Zieldatei: Rückfrage vor dem Überschreiben. Die Quelldateien werden nie überschrieben.
+- Vorhandene Zieldatei: Rückfrage vor dem Überschreiben. Die Quelldateien werden nie überschrieben: Entspricht das Ziel (Pfadvergleich normalisiert, unter Windows ohne, unter Linux mit Beachtung der Groß-/Kleinschreibung) der Quelldatei eines geladenen Blatts der Sammlung (auch eines nicht markierten), lehnt der Speicherdienst es **vor** der Überschreib-Rückfrage ab: Fehlermeldung „Die Datei ist eine geladene Quelle und wird nicht überschrieben. Bitte anderen Namen wählen.“, Ergebnis `Fehlgeschlagen`, Zustand unverändert, keine Ausgabe.
 
 ## Option: Aus Gesamtauswahl entfernen
 - Im Speichern-Dialog gibt es ein Kontrollkästchen „Gespeicherte Blätter aus der Gesamtauswahl entfernen“.
